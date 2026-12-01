@@ -113,7 +113,7 @@ function App() {
               <p className="eyebrow"><span className="status-light" /> Open-source desktop DAW</p>
               <h1 id="hero-heading">Make music.<br /><span>Shape sound.</span></h1>
               <p className="hero-description">
-                Meet SoundDesk, a digital audio workstation for recording, arranging and mixing music.
+                SoundDesk is an open-source digital audio workstation for recording, arranging and mixing music.
                 Built in Rust for macOS, Windows and Linux.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -130,7 +130,7 @@ function App() {
         </section>
 
         <section id="features" className="features shell" aria-labelledby="features-heading">
-          <h2 id="features-heading">Inside sounddesk</h2>
+          <h2 id="features-heading">Inside SoundDesk</h2>
           <div className="mt-7 grid gap-4 md:grid-cols-3">
             {features.map(({ title, description, icon: Icon }) => (
               <article key={title} className="feature-card">
