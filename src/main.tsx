@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import {
-  AudioLines, BookOpen, CodeXml, Drum, GitFork, Piano, Scale,
+  AudioLines, BookOpen, CodeXml, Download, Drum, GitFork, Piano, Scale,
   SlidersHorizontal, Terminal, Workflow,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
@@ -95,8 +95,9 @@ function App() {
       <header className="site-header">
         <div className="shell flex min-h-[72px] items-center justify-between gap-4">
           <Wordmark />
-          <nav aria-label="Main navigation" className="hidden items-center gap-8 sm:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-4 sm:flex lg:gap-8">
             <a href="#features">Features</a>
+            <a href="#downloads">Downloads</a>
             <a href="#cli">Command line</a>
             <a href={`${docs}/README.md`}>Docs</a>
           </nav>
@@ -110,14 +111,16 @@ function App() {
         <section className="hero" aria-labelledby="hero-heading">
           <div className="shell hero-layout">
             <div className="hero-copy">
-              <p className="eyebrow"><span className="status-light" /> Open-source desktop DAW</p>
               <h1 id="hero-heading">Make music.<br /><span>Shape sound.</span></h1>
               <p className="hero-description">
                 SoundDesk is an open-source digital audio workstation for recording, arranging and mixing music.
                 Built in Rust for macOS, Windows and Linux.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href={repository}>
+                <ButtonLink href="#downloads">
+                  <Download aria-hidden="true" /> Downloads
+                </ButtonLink>
+                <ButtonLink variant="outline" href={repository}>
                   <GitFork aria-hidden="true" /> View source
                 </ButtonLink>
                 <ButtonLink variant="outline" href={`${docs}/README.md`}>
@@ -142,8 +145,18 @@ function App() {
           </div>
         </section>
 
-        <section id="cli" className="shell cli-section" aria-labelledby="cli-heading">
-          <div className="cli-card">
+        <section id="downloads" className="shell section-spacing" aria-labelledby="downloads-heading">
+          <div className="section-card">
+            <div className="feature-icon"><Download size={22} strokeWidth={1.6} aria-hidden="true" /></div>
+            <h2 id="downloads-heading" className="mt-5">Downloads</h2>
+            <p className="mt-3 text-muted-foreground">
+              Desktop downloads for macOS, Windows and Linux are coming soon.
+            </p>
+          </div>
+        </section>
+
+        <section id="cli" className="shell section-spacing" aria-labelledby="cli-heading">
+          <div className="section-card cli-card">
             <div>
               <div className="feature-icon"><Terminal size={22} strokeWidth={1.6} aria-hidden="true" /></div>
               <h2 id="cli-heading" className="mt-5">Render from the terminal</h2>
@@ -188,6 +201,7 @@ function App() {
           <p>An open-source project in active development.</p>
           <nav aria-label="Project resources" className="flex flex-wrap gap-x-5 gap-y-3">
             <a href={`${docs}/roadmap.md`}><Workflow size={16} aria-hidden="true" /> Roadmap</a>
+            <a href="#downloads"><Download size={16} aria-hidden="true" /> Downloads</a>
             <a href="#license"><Scale size={16} aria-hidden="true" /> License</a>
           </nav>
         </div>

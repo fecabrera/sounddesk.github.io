@@ -164,16 +164,20 @@ h2 {
   @apply mt-2 leading-relaxed text-muted-foreground;
 }
 
-.cli-section {
+.section-spacing {
   padding-bottom: 4rem;
 }
 
-.cli-card {
-  @apply grid items-center gap-8 rounded-2xl border border-border bg-[#1b1f16] p-6 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-10;
+.section-card {
+  @apply rounded-2xl border border-border bg-[#1b1f16] p-6 sm:p-8 lg:p-10;
 }
 
-.cli-card h2 {
+.section-card h2 {
   font-size: clamp(1.85rem, 4vw, 2.45rem);
+}
+
+.cli-card {
+  @apply grid items-center gap-8 lg:grid-cols-2 lg:gap-14;
 }
 
 .terminal-example {
@@ -239,7 +243,7 @@ h2 {
     padding-block: 3rem;
   }
 
-  .cli-section {
+  .section-spacing {
     padding-bottom: 3rem;
   }
 
