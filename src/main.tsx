@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import {
-  AudioLines, BookOpen, CodeXml, Download, Drum, GitFork, Piano, Scale,
+  AudioLines, BookOpen, CodeXml, Download, Drum, Piano, Scale,
   SlidersHorizontal, Terminal, Workflow,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
@@ -48,6 +48,14 @@ const features = [
     icon: SlidersHorizontal,
   },
 ];
+
+function GitHubIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656" />
+    </svg>
+  );
+}
 
 function Wordmark() {
   return (
@@ -97,12 +105,12 @@ function App() {
           <Wordmark />
           <nav aria-label="Main navigation" className="hidden items-center gap-4 sm:flex lg:gap-8">
             <a href="#features">Features</a>
-            <a href="#downloads">Downloads</a>
+            {/*<a href="#downloads">Downloads</a>*/}
             <a href="#cli">Command line</a>
             <a href={`${docs}/README.md`}>Docs</a>
           </nav>
-          <ButtonLink variant="outline" href={repository}>
-            <GitFork aria-hidden="true" /> GitHub
+          <ButtonLink variant="ghost" href={repository} aria-label="GitHub" className="size-11 px-0 [&_svg]:size-5">
+            <GitHubIcon />
           </ButtonLink>
         </div>
       </header>
@@ -117,16 +125,16 @@ function App() {
                 Built in Rust for macOS, Windows and Linux.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="#downloads">
+                <ButtonLink disabled>
                   <Download aria-hidden="true" /> Downloads
-                </ButtonLink>
-                <ButtonLink variant="outline" href={repository}>
-                  <GitFork aria-hidden="true" /> View source
                 </ButtonLink>
                 <ButtonLink variant="outline" href={`${docs}/README.md`}>
                   <BookOpen aria-hidden="true" /> Read the guide
                 </ButtonLink>
               </div>
+              <p className="mt-4 text-sm">
+                Desktop downloads for macOS, Windows and Linux are coming soon
+              </p>
             </div>
             <AppPreview />
           </div>
@@ -145,15 +153,15 @@ function App() {
           </div>
         </section>
 
-        <section id="downloads" className="shell section-spacing" aria-labelledby="downloads-heading">
-          <div className="section-card">
-            <div className="feature-icon"><Download size={22} strokeWidth={1.6} aria-hidden="true" /></div>
-            <h2 id="downloads-heading" className="mt-5">Downloads</h2>
-            <p className="mt-3 text-muted-foreground">
-              Desktop downloads for macOS, Windows and Linux are coming soon.
-            </p>
-          </div>
-        </section>
+        {/*<section id="downloads" className="shell section-spacing" aria-labelledby="downloads-heading">*/}
+        {/*  <div className="section-card">*/}
+        {/*    <div className="feature-icon"><Download size={22} strokeWidth={1.6} aria-hidden="true" /></div>*/}
+        {/*    <h2 id="downloads-heading" className="mt-5">Downloads</h2>*/}
+        {/*    <p className="mt-3 text-muted-foreground">*/}
+        {/*      Desktop downloads for macOS, Windows and Linux are coming soon.*/}
+        {/*    </p>*/}
+        {/*  </div>*/}
+        {/*</section>*/}
 
         <section id="cli" className="shell section-spacing" aria-labelledby="cli-heading">
           <div className="section-card cli-card">
