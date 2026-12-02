@@ -24,10 +24,16 @@ const appViews = [
     alt: "sounddesk beat editor with separate kick, snare and hi-hat patterns",
   },
   {
+    name: "MIDI editor",
+    file: "midi-editor",
+    icon: Piano,
+    alt: "sounddesk MIDI editor showing a D minor piano roll beneath the timeline",
+  },
+  {
     name: "Mixer",
     file: "mixer",
     icon: SlidersHorizontal,
-    alt: "sounddesk mixer with channel strips, the master bus and two compressors",
+    alt: "sounddesk mixer with channel strips, the master bus, reverb and a transient shaper",
   },
 ];
 
@@ -71,9 +77,9 @@ function AppPreview() {
     <div className="app-preview min-w-0">
       <Tabs defaultValue="Timeline">
         <div className="preview-bar">
-          <TabsList aria-label="sounddesk screenshots" activateOnFocus>
+          <TabsList aria-label="sounddesk screenshots" activateOnFocus className="flex-wrap">
             {appViews.map(({ name, icon: Icon }) => (
-              <TabsTrigger key={name} value={name} className="px-2.5 sm:px-3">
+              <TabsTrigger key={name} value={name} className="px-2.5 whitespace-nowrap sm:px-3">
                 <Icon size={15} aria-hidden="true" />
                 {name}
               </TabsTrigger>
@@ -85,8 +91,8 @@ function AppPreview() {
             <img
               src={`${base}images/${file}.webp`}
               alt={alt}
-              width="1724"
-              height="1008"
+              width="1728"
+              height="1010"
               fetchPriority={index === 0 ? "high" : "auto"}
             />
           </TabsContent>
