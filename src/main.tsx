@@ -12,9 +12,27 @@ const docs = `${repository}/blob/main/docs`;
 const releaseTag = "v0.1.0";
 const releaseUrl = `${repository}/releases/tag/${releaseTag}`;
 const releaseDownloads = [
-  { platform: "macOS", icon: "apple", details: "Apple silicon · DMG", fileSuffix: "macos-arm64.dmg" },
-  { platform: "Windows", icon: "windows", details: "x64 · ZIP", fileSuffix: "windows-x86_64.zip" },
-  { platform: "Linux", icon: "linux", details: "x64 · Tarball", fileSuffix: "linux-x86_64.tar.gz" },
+  {
+    platform: "macOS",
+    icon: "apple",
+    details: "Apple silicon · DMG",
+    fileSuffix: "macos-arm64.dmg",
+    sha256: "69519441b354f1ccec7258a83ebbea5d488a4b5fcbe121f5ee09ef9b778f4ed6",
+  },
+  {
+    platform: "Windows",
+    icon: "windows",
+    details: "x64 · ZIP",
+    fileSuffix: "windows-x86_64.zip",
+    sha256: "c7d658c2b04b37d3b3a7d5ac96806359cc13685aeaaf96856ee71dcfb4189d6e",
+  },
+  {
+    platform: "Linux",
+    icon: "linux",
+    details: "x64 · Tarball",
+    fileSuffix: "linux-x86_64.tar.gz",
+    sha256: "e93b72065a572e674cd99e3ac2b208969aa4b2144355c62fc40f7e234df5a44b",
+  },
 ];
 const base = import.meta.env.BASE_URL;
 const appViews = [
@@ -168,10 +186,10 @@ function App() {
             <div className="feature-icon"><Download size={22} strokeWidth={1.6} aria-hidden="true" /></div>
             <h2 id="downloads-heading" className="mt-5">Downloads <span className="text-primary">{releaseTag}</span></h2>
             <ul role="list" className="mt-6 grid gap-3 md:grid-cols-3">
-              {releaseDownloads.map(({ platform, icon, details, fileSuffix }) => (
-                <li key={platform}>
+              {releaseDownloads.map(({ platform, icon, details, fileSuffix, sha256 }) => (
+                <li key={platform} className="flex min-w-0 flex-col rounded-lg border border-border bg-background/35">
                   <a
-                    className="flex h-full items-center gap-4 rounded-lg border border-border bg-background/35 p-4 transition-colors hover:border-primary/40 hover:bg-primary/8"
+                    className="flex flex-1 items-center gap-4 rounded-t-lg p-4 transition-colors hover:bg-primary/8"
                     href={`${repository}/releases/download/${releaseTag}/SoundDesk-${releaseTag}-${fileSuffix}`}
                   >
                     <img
@@ -187,6 +205,10 @@ function App() {
                     </span>
                     <Download size={20} className="shrink-0 text-primary" aria-hidden="true" />
                   </a>
+                  <div className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
+                    <span className="font-medium">SHA-256</span>
+                    <code className="mt-1 block wrap-anywhere">{sha256}</code>
+                  </div>
                 </li>
               ))}
             </ul>
