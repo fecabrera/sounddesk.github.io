@@ -119,7 +119,7 @@ function App() {
           <nav aria-label="Main navigation" className="hidden items-center gap-4 sm:flex lg:gap-8">
             <a href="#features">Features</a>
             <a href="#downloads">Downloads</a>
-            <a href="#cli">Command line</a>
+            <a href="#cli">CLI</a>
             <a href={`${docs}/README.md`}>Docs</a>
           </nav>
           <ButtonLink variant="ghost" href={repository} aria-label="GitHub" className="size-11 px-0 [&_svg]:size-5">
@@ -216,10 +216,10 @@ function App() {
           </div>
         </section>
 
-        <section id="license" className="shell pb-12 sm:pb-16" aria-labelledby="license-heading">
-          <div className="rounded-xl border border-border bg-[#171916] p-6 sm:p-8">
+        <section id="license" className="shell section-spacing" aria-labelledby="license-heading">
+          <div className="section-card">
             <div className="feature-icon"><Scale size={22} strokeWidth={1.6} aria-hidden="true" /></div>
-            <h2 id="license-heading" className="mt-4">License</h2>
+            <h2 id="license-heading" className="mt-5">License</h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
               The sounddesk desktop app, command-line tool and plugin products use the GNU General
               Public License, version 3 or later (GPL-3.0-or-later).
