@@ -9,6 +9,13 @@ import "./index.css";
 
 const repository = "https://github.com/fecabrera/daw";
 const docs = `${repository}/blob/main/docs`;
+const releaseTag = "v0.1.0";
+const releaseUrl = `${repository}/releases/tag/${releaseTag}`;
+const releaseDownloads = [
+  { platform: "macOS", icon: "apple", details: "Apple silicon · DMG", fileSuffix: "macos-arm64.dmg" },
+  { platform: "Windows", icon: "windows", details: "x64 · ZIP", fileSuffix: "windows-x86_64.zip" },
+  { platform: "Linux", icon: "linux", details: "x64 · Tarball", fileSuffix: "linux-x86_64.tar.gz" },
+];
 const base = import.meta.env.BASE_URL;
 const appViews = [
   {
@@ -111,7 +118,7 @@ function App() {
           <Wordmark />
           <nav aria-label="Main navigation" className="hidden items-center gap-4 sm:flex lg:gap-8">
             <a href="#features">Features</a>
-            {/*<a href="#downloads">Downloads</a>*/}
+            <a href="#downloads">Downloads</a>
             <a href="#cli">Command line</a>
             <a href={`${docs}/README.md`}>Docs</a>
           </nav>
@@ -131,16 +138,13 @@ function App() {
                 Built in Rust for macOS, Windows and Linux.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink disabled>
+                <ButtonLink href="#downloads">
                   <Download aria-hidden="true" /> Downloads
                 </ButtonLink>
                 <ButtonLink variant="outline" href={`${docs}/README.md`}>
                   <BookOpen aria-hidden="true" /> Read the guide
                 </ButtonLink>
               </div>
-              <p className="mt-4 text-sm">
-                Desktop downloads for macOS, Windows and Linux are coming soon
-              </p>
             </div>
             <AppPreview />
           </div>
@@ -159,15 +163,38 @@ function App() {
           </div>
         </section>
 
-        {/*<section id="downloads" className="shell section-spacing" aria-labelledby="downloads-heading">*/}
-        {/*  <div className="section-card">*/}
-        {/*    <div className="feature-icon"><Download size={22} strokeWidth={1.6} aria-hidden="true" /></div>*/}
-        {/*    <h2 id="downloads-heading" className="mt-5">Downloads</h2>*/}
-        {/*    <p className="mt-3 text-muted-foreground">*/}
-        {/*      Desktop downloads for macOS, Windows and Linux are coming soon.*/}
-        {/*    </p>*/}
-        {/*  </div>*/}
-        {/*</section>*/}
+        <section id="downloads" className="shell section-spacing" aria-labelledby="downloads-heading">
+          <div className="section-card">
+            <div className="feature-icon"><Download size={22} strokeWidth={1.6} aria-hidden="true" /></div>
+            <h2 id="downloads-heading" className="mt-5">Downloads <span className="text-primary">{releaseTag}</span></h2>
+            <ul role="list" className="mt-6 grid gap-3 md:grid-cols-3">
+              {releaseDownloads.map(({ platform, icon, details, fileSuffix }) => (
+                <li key={platform}>
+                  <a
+                    className="flex h-full items-center gap-4 rounded-lg border border-border bg-background/35 p-4 transition-colors hover:border-primary/40 hover:bg-primary/8"
+                    href={`${repository}/releases/download/${releaseTag}/SoundDesk-${releaseTag}-${fileSuffix}`}
+                  >
+                    <img
+                      src={`${base}images/platforms/${icon}.svg`}
+                      width="24"
+                      height="24"
+                      alt=""
+                      className="size-6 shrink-0 object-contain invert"
+                    />
+                    <span className="flex-1 gap-1">
+                      <span className="block font-semibold">{platform}</span>
+                      <span className="block text-sm text-muted-foreground">{details}</span>
+                    </span>
+                    <Download size={20} className="shrink-0 text-primary" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a className="mt-5 inline-block text-sm text-primary underline underline-offset-4" href={releaseUrl}>
+              Release details on GitHub
+            </a>
+          </div>
+        </section>
 
         <section id="cli" className="shell section-spacing" aria-labelledby="cli-heading">
           <div className="section-card cli-card">
