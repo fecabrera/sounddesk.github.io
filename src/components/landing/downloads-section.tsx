@@ -3,7 +3,7 @@ import { DownloadCard } from "@/components/download-card";
 import { SectionCard } from "@/components/ui/section-card";
 import { base, repository } from "@/lib/site";
 
-const releaseTag = "v0.1.0";
+const releaseTag = "v0.1.1";
 const releaseUrl = `${repository}/releases/tag/${releaseTag}`;
 const releaseDownloads = [
   {
@@ -11,21 +11,21 @@ const releaseDownloads = [
     icon: "apple",
     details: "Apple silicon · DMG",
     fileSuffix: "macos-arm64.dmg",
-    sha256: "69519441b354f1ccec7258a83ebbea5d488a4b5fcbe121f5ee09ef9b778f4ed6",
+    sha256: "badfecdc491c5ea368967b327938394554df1e9b4271429bf2fe8c130ac71090",
   },
   {
     platform: "Windows",
     icon: "windows",
     details: "x64 · ZIP",
     fileSuffix: "windows-x86_64.zip",
-    sha256: "c7d658c2b04b37d3b3a7d5ac96806359cc13685aeaaf96856ee71dcfb4189d6e",
+    sha256: "7e4866fe8a8f5fff528ce8f026a0dceb8829b176018980629c667a2ec8e30319",
   },
   {
     platform: "Linux",
     icon: "linux",
     details: "x64 · Tarball",
     fileSuffix: "linux-x86_64.tar.gz",
-    sha256: "e93b72065a572e674cd99e3ac2b208969aa4b2144355c62fc40f7e234df5a44b",
+    sha256: "d2fd433ef3d7ceb966da9e43c81d7e93c9a87f46a0bbb34f5c38521bc49ffce6",
   },
 ];
 
