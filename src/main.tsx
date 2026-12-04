@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import {
-  AudioLines, BookOpen, CodeXml, Download, Drum, Piano, Scale,
+  AudioLines, BookOpen, CodeXml, Download, Drum, Layers, Piano, Scale,
   SlidersHorizontal, Terminal, Workflow,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
@@ -55,6 +55,12 @@ const appViews = [
     alt: "sounddesk MIDI editor showing a D minor piano roll beneath the timeline",
   },
   {
+    name: "Instrument",
+    file: "instrument",
+    icon: Layers,
+    alt: "SoundDesk Instrument view showing three oscillators, an amplitude envelope and an effects chain",
+  },
+  {
     name: "Mixer",
     file: "mixer",
     icon: SlidersHorizontal,
@@ -75,7 +81,8 @@ const features = [
   },
   {
     title: "Mix & route",
-    description: "Mix with group buses, sends and returns. Use built-in effects or bring your VST3 and CLAP plugins.",
+    description: "Mix with group buses, sends and returns. Use built-in effects or bring your VST3 and CLAP plugins*.",
+    note: "* VST3 and CLAP plugin support still needs more testing. Compatibility may vary by plugin.",
     icon: SlidersHorizontal,
   },
 ];
@@ -168,14 +175,15 @@ function App() {
           </div>
         </section>
 
-        <section id="features" className="features shell" aria-labelledby="features-heading">
+        <section id="features" className="features shell section-spacing" aria-labelledby="features-heading">
           <h2 id="features-heading">Inside SoundDesk</h2>
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
-            {features.map(({ title, description, icon: Icon }) => (
+          <div className="mt-6 grid gap-3 md:grid-cols-3">
+            {features.map(({ title, description, note, icon: Icon }) => (
               <article key={title} className="feature-card">
                 <div className="feature-icon"><Icon size={22} strokeWidth={1.6} aria-hidden="true" /></div>
                 <h3>{title}</h3>
                 <p>{description}</p>
+                {note && <p className="text-xs opacity-70">{note}</p>}
               </article>
             ))}
           </div>

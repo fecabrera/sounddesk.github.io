@@ -141,15 +141,11 @@ h1 span {
 }
 
 .features {
-  padding-block: 4rem 3.75rem;
+  padding-top: 4rem;
 }
 
 h2 {
   @apply text-[2.15rem] leading-tight font-bold tracking-[-0.05em] sm:text-[2.7rem];
-}
-
-.feature-card {
-  @apply rounded-xl border border-border bg-[#171916] p-6;
 }
 
 .feature-icon {
@@ -157,17 +153,18 @@ h2 {
 }
 
 .feature-card h3 {
-  @apply mt-4 text-[1.32rem] font-bold tracking-tight;
+  @apply mt-5 text-[1.32rem] font-bold tracking-tight;
 }
 
 .feature-card p {
-  @apply mt-2 leading-relaxed text-muted-foreground;
+  @apply mt-3 leading-relaxed text-muted-foreground;
 }
 
 .section-spacing {
   padding-bottom: 4rem;
 }
 
+.feature-card,
 .section-card {
   @apply rounded-2xl border border-border bg-[#1b1f16] p-6 sm:p-8 lg:p-10;
 }
@@ -240,7 +237,7 @@ h2 {
   }
 
   .features {
-    padding-block: 3rem;
+    padding-top: 3rem;
   }
 
   .section-spacing {
