@@ -1,12 +1,13 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  AudioLines, AudioWaveform, BookOpen, CodeXml, Download, Drum, ExternalLink, Layers, Piano, Scale,
+  AudioLines, AudioWaveform, BookOpen, Check, CodeXml, Copy, Download, Drum, ExternalLink, Layers, Piano, Scale,
   SlidersHorizontal, Terminal, Workflow,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger, tabTriggerClassName } from "@/components/ui/tabs";
-import { cn } from "@/lib/utils";
+import { InputGroup } from "@/components/ui/input-group";
+import { Tabs } from "@/components/ui/tabs";
+import { Tooltip } from "@/components/ui/tooltip";
 import "./index.css";
 
 const repository = "https://github.com/fecabrera/daw";
@@ -124,19 +125,19 @@ function Wordmark() {
 function AppPreview() {
   return (
     <div className="app-preview min-w-0">
-      <Tabs defaultValue="Timeline">
+      <Tabs.Root defaultValue="Timeline">
         <div className="preview-bar">
-          <TabsList aria-label="sounddesk screenshots" activateOnFocus className="flex-wrap">
+          <Tabs.List aria-label="sounddesk screenshots" activateOnFocus className="flex-wrap">
             {appViews.map(({ name, icon: Icon }) => (
-              <TabsTrigger key={name} value={name} className="px-2.5 whitespace-nowrap sm:px-3">
+              <Tabs.Trigger key={name} value={name} className="px-2.5 whitespace-nowrap sm:px-3">
                 <Icon size={15} aria-hidden="true" />
                 {name}
-              </TabsTrigger>
+              </Tabs.Trigger>
             ))}
-          </TabsList>
+          </Tabs.List>
         </div>
         {appViews.map(({ name, file, alt }, index) => (
-          <TabsContent key={name} value={name} className="screenshot-panel">
+          <Tabs.Content key={name} value={name} className="screenshot-panel">
             <img
               src={`${base}images/${file}.webp`}
               alt={alt}
@@ -144,9 +145,68 @@ function AppPreview() {
               height="1010"
               fetchPriority={index === 0 ? "high" : "auto"}
             />
-          </TabsContent>
+          </Tabs.Content>
         ))}
-      </Tabs>
+      </Tabs.Root>
+    </div>
+  );
+}
+
+function DownloadChecksum({ platform, sha256 }: { platform: string; sha256: string }) {
+  const inputId = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const copyResetTimer = useRef<number>(undefined);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+
+  useEffect(() => () => window.clearTimeout(copyResetTimer.current), []);
+
+  async function copyChecksum() {
+    try {
+      await navigator.clipboard.writeText(sha256);
+      window.clearTimeout(copyResetTimer.current);
+      setCopyStatus("copied");
+      copyResetTimer.current = window.setTimeout(() => setCopyStatus("idle"), 2000);
+    } catch {
+      window.clearTimeout(copyResetTimer.current);
+      inputRef.current?.focus();
+      inputRef.current?.select();
+      setCopyStatus("failed");
+    }
+  }
+
+  return (
+    <div className="border-t border-border px-4 py-3 flex flex-col gap-2 text-xs text-muted-foreground">
+      <label htmlFor={inputId} className="font-medium">
+        <span className="sr-only">{platform} </span>SHA-256
+      </label>
+      <InputGroup.Root className="mt-1">
+        <InputGroup.Input
+          ref={inputRef}
+          id={inputId}
+          value={sha256}
+          readOnly
+          spellCheck={false}
+          className="font-mono"
+        />
+        <InputGroup.Button
+          onClick={copyChecksum}
+          aria-label={`Copy ${platform} SHA-256 checksum`}
+          title={copyStatus === "copied" ? undefined : "Copy checksum"}
+          className="relative w-10"
+        >
+          <Copy size={16} aria-hidden="true" />
+          {copyStatus === "copied" && (
+            <Tooltip aria-hidden="true">
+              <Check size={14} className="shrink-0" aria-hidden="true" />
+              Copied
+            </Tooltip>
+          )}
+        </InputGroup.Button>
+      </InputGroup.Root>
+      <p role="status" className={copyStatus === "failed" ? "mt-2" : "sr-only"}>
+        {copyStatus === "copied" && "Checksum copied."}
+        {copyStatus === "failed" && "Copy the selected checksum manually."}
+      </p>
     </div>
   );
 }
@@ -279,19 +339,15 @@ function App() {
             >
               <nav aria-labelledby="features-heading" className="preview-bar flex flex-wrap items-center gap-1">
                 {features.map(({ id, title, icon: Icon }) => (
-                  <a
+                  <Tabs.Link
                     key={id}
                     href={`#${id}`}
                     aria-current={activeFeatureId === id ? "location" : undefined}
-                    className={cn(
-                      tabTriggerClassName,
-                      "px-2.5 whitespace-nowrap aria-[current=location]:bg-primary/12 aria-[current=location]:text-primary sm:px-3",
-                    )}
-                    data-slot="tabs-trigger"
+                    className="px-2.5 whitespace-nowrap sm:px-3"
                   >
                     <Icon size={15} aria-hidden="true" />
                     {title}
-                  </a>
+                  </Tabs.Link>
                 ))}
               </nav>
             </div>
@@ -334,10 +390,7 @@ function App() {
                     </span>
                     <Download size={20} className="shrink-0 text-primary" aria-hidden="true" />
                   </a>
-                  <div className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
-                    <span className="font-medium">SHA-256</span>
-                    <code className="mt-1 block wrap-anywhere">{sha256}</code>
-                  </div>
+                  <DownloadChecksum platform={platform} sha256={sha256} />
                 </li>
               ))}
             </ul>
