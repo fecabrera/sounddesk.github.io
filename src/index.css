@@ -15,10 +15,13 @@
 
 :root {
   color-scheme: dark;
+  --site-header-content-height: 4.5rem;
+  --site-header-height: calc(var(--site-header-content-height) + 1px);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--site-header-height);
 }
 
 body {
@@ -41,11 +44,15 @@ body {
 }
 
 .skip-link {
-  @apply fixed top-3 left-3 z-20 -translate-y-24 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground focus:translate-y-0;
+  @apply fixed top-3 left-3 z-30 -translate-y-24 rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground focus:translate-y-0;
 }
 
 .site-header {
-  @apply border-b border-white/10;
+  @apply sticky top-0 z-20 border-b border-white/10 bg-background;
+}
+
+.site-header > .shell {
+  min-height: var(--site-header-content-height);
 }
 
 .wordmark {
@@ -133,9 +140,10 @@ h1 span {
 }
 
 .feature-tab-header {
-  @apply sticky top-0 z-10 rounded-t-2xl;
+  @apply sticky z-10 rounded-t-2xl;
   background: inherit;
   padding: var(--preview-inset) var(--preview-inset) 0;
+  top: var(--site-header-height);
 }
 
 .feature-tab-header[data-stuck] {
@@ -178,6 +186,10 @@ h2 {
 
 .feature-panel > section:nth-child(even) {
   @apply flex-row-reverse text-right;
+}
+
+.feature-panel .feature-icon {
+  @apply size-12;
 }
 
 .section-spacing {

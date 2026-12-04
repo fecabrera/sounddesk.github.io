@@ -190,7 +190,7 @@ function App() {
     <div id="top">
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
-        <div className="shell flex min-h-[72px] items-center justify-between gap-4">
+        <div className="shell flex items-center justify-between gap-4">
           <Wordmark />
           <nav aria-label="Main navigation" className="hidden items-center gap-4 sm:flex lg:gap-8">
             <a href="#features">Features</a>
@@ -255,7 +255,7 @@ function App() {
             <div className="feature-panel divide-y divide-border">
               {features.map(({ id, title, description, note, icon: Icon }) => (
                 <section key={id} id={id} aria-labelledby={`${id}-heading`}>
-                  <div className="feature-icon shrink-0"><Icon size={22} strokeWidth={1.6} aria-hidden="true" /></div>
+                  <div className="feature-icon shrink-0"><Icon size={24} strokeWidth={1.6} aria-hidden="true" /></div>
                   <div className="min-w-0">
                     <h3 id={`${id}-heading`} className="text-[1.32rem] font-bold tracking-tight text-foreground">{title}</h3>
                     <p className="mt-3">{description}</p>
