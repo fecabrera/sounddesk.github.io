@@ -208,7 +208,7 @@ function App() {
         <section className="hero" aria-labelledby="hero-heading">
           <div className="shell hero-layout">
             <div className="hero-copy">
-              <h1 id="hero-heading">Make music.<br /><span>Shape sound.</span></h1>
+              <h1 id="hero-heading">Make music.<br /><span>Shape your sound.</span></h1>
               <p className="hero-description">
                 SoundDesk is an open-source digital audio workstation for recording, arranging and mixing music.
                 Built in Rust for macOS, Windows and Linux.
