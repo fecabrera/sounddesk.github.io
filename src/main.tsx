@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  AudioLines, AudioWaveform, BookOpen, CodeXml, Download, Drum, Layers, Piano, Scale,
+  AudioLines, AudioWaveform, BookOpen, CodeXml, Download, Drum, ExternalLink, Layers, Piano, Scale,
   SlidersHorizontal, Terminal, Workflow,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
@@ -37,6 +37,12 @@ const releaseDownloads = [
   },
 ];
 const base = import.meta.env.BASE_URL;
+const siteSections = [
+  { id: "features", label: "Features" },
+  { id: "downloads", label: "Downloads" },
+  { id: "cli", label: "CLI" },
+  { id: "license", label: "License" },
+];
 const appViews = [
   {
     name: "Timeline",
@@ -146,22 +152,38 @@ function AppPreview() {
 }
 
 function App() {
+  const siteHeaderRef = useRef<HTMLElement>(null);
   const featureHeaderRef = useRef<HTMLDivElement>(null);
+  const [activeSiteSectionId, setActiveSiteSectionId] = useState<string>();
   const [activeFeatureId, setActiveFeatureId] = useState(features[0].id);
   const [isFeatureHeaderStuck, setIsFeatureHeaderStuck] = useState(false);
 
   useLayoutEffect(() => {
+    const siteHeader = siteHeaderRef.current;
     const header = featureHeaderRef.current;
     const card = header?.parentElement;
-    if (!header || !card) return;
+    if (!siteHeader || !header || !card) return;
 
-    const sections = card.querySelectorAll(".feature-panel > section");
-    const updateFeatureScroll = () => {
+    const mainSections = siteSections.map(({ id }) => document.getElementById(id)).filter(section => section !== null);
+    const featureSections = card.querySelectorAll(".feature-panel > section");
+    const updateScroll = () => {
+      const siteHeaderBottom = siteHeader.getBoundingClientRect().bottom + 1;
+      const activeSection = mainSections.find(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= siteHeaderBottom && bounds.bottom > siteHeaderBottom;
+      });
+      const lastSection = mainSections.at(-1);
+      const lastSectionTop = lastSection?.getBoundingClientRect().top ?? Infinity;
+      const atPageEnd = window.scrollY > 0
+        && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const lastSectionIsBelowHeader = lastSectionTop > siteHeaderBottom && lastSectionTop < window.innerHeight;
+      setActiveSiteSectionId(atPageEnd && lastSectionIsBelowHeader ? lastSection?.id : activeSection?.id);
+
       const headerBounds = header.getBoundingClientRect();
       const naturalHeaderTop = card.getBoundingClientRect().top + card.clientTop;
       let activeId = features[0].id;
 
-      for (const section of sections) {
+      for (const section of featureSections) {
         if (section.getBoundingClientRect().top > headerBounds.bottom + 1) break;
         activeId = section.id;
       }
@@ -172,33 +194,54 @@ function App() {
 
     const updateFeatureLayout = () => {
       card.style.setProperty("--feature-header-height", `${header.offsetHeight}px`);
-      updateFeatureScroll();
+      updateScroll();
     };
 
     updateFeatureLayout();
     const observer = new ResizeObserver(updateFeatureLayout);
+    observer.observe(siteHeader);
     observer.observe(header);
     observer.observe(card);
-    window.addEventListener("scroll", updateFeatureScroll, { passive: true });
+    for (const section of mainSections) observer.observe(section);
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll);
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", updateFeatureScroll);
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
     };
   }, []);
 
   return (
     <div id="top">
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className="site-header">
+      <header ref={siteHeaderRef} className="site-header">
         <div className="shell flex items-center justify-between gap-4">
           <Wordmark />
-          <nav aria-label="Main navigation" className="hidden items-center gap-4 sm:flex lg:gap-8">
-            <a href="#features">Features</a>
-            <a href="#downloads">Downloads</a>
-            <a href="#cli">CLI</a>
-            <a href={`${docs}/README.md`}>Docs</a>
+          <nav aria-label="Main navigation" className="hidden items-center gap-1 sm:flex lg:gap-3">
+            {siteSections.map(({ id, label }) => (
+              <a key={id} href={`#${id}`} aria-current={activeSiteSectionId === id ? "location" : undefined}>
+                {label}
+              </a>
+            ))}
+            <a
+              className="inline-flex items-center gap-1"
+              href={`${docs}/README.md`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Docs (opens in a new tab)"
+            >
+              Docs <ExternalLink size={14} aria-hidden="true" />
+            </a>
           </nav>
-          <ButtonLink variant="ghost" href={repository} aria-label="GitHub" className="size-11 px-0 [&_svg]:size-5">
+          <ButtonLink
+            variant="ghost"
+            href={repository}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub (opens in a new tab)"
+            className="size-11 px-0 [&_svg]:size-5"
+          >
             <GitHubIcon />
           </ButtonLink>
         </div>
