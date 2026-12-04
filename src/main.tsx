@@ -1,10 +1,12 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  AudioLines, BookOpen, CodeXml, Download, Drum, Layers, Piano, Scale,
+  AudioLines, AudioWaveform, BookOpen, CodeXml, Download, Drum, Layers, Piano, Scale,
   SlidersHorizontal, Terminal, Workflow,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger, tabTriggerClassName } from "@/components/ui/tabs";
+import { cn } from "@/lib/utils";
 import "./index.css";
 
 const repository = "https://github.com/fecabrera/daw";
@@ -70,19 +72,28 @@ const appViews = [
 
 const features = [
   {
+    id: "feature-arrange",
     title: "Arrange & edit",
     description: "Record audio and MIDI, edit clips on the timeline, and build drum patterns in the step sequencer.",
     icon: AudioLines,
   },
   {
+    id: "feature-design",
     title: "Design your sound",
     description: "Build layered instruments with oscillators, samples or grains. Shape them with envelopes, LFOs and macros.",
     icon: Piano,
   },
   {
-    title: "Mix & route",
-    description: "Mix with group buses, sends and returns. Use built-in effects or bring your VST3 and CLAP plugins*.",
+    id: "feature-effects",
+    title: "Effects",
+    description: "Shape your sound with built-in effects like reverb and compression, or use VST3 and CLAP plugins*.",
     note: "* VST3 and CLAP plugin support still needs more testing. Compatibility may vary by plugin.",
+    icon: AudioWaveform,
+  },
+  {
+    id: "feature-mix",
+    title: "Mix & route",
+    description: "Balance track levels and panning, and route audio through group buses, sends and returns.",
     icon: SlidersHorizontal,
   },
 ];
@@ -135,6 +146,46 @@ function AppPreview() {
 }
 
 function App() {
+  const featureHeaderRef = useRef<HTMLDivElement>(null);
+  const [activeFeatureId, setActiveFeatureId] = useState(features[0].id);
+  const [isFeatureHeaderStuck, setIsFeatureHeaderStuck] = useState(false);
+
+  useLayoutEffect(() => {
+    const header = featureHeaderRef.current;
+    const card = header?.parentElement;
+    if (!header || !card) return;
+
+    const sections = card.querySelectorAll(".feature-panel > section");
+    const updateFeatureScroll = () => {
+      const headerBounds = header.getBoundingClientRect();
+      const naturalHeaderTop = card.getBoundingClientRect().top + card.clientTop;
+      let activeId = features[0].id;
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > headerBounds.bottom + 1) break;
+        activeId = section.id;
+      }
+
+      setActiveFeatureId(activeId);
+      setIsFeatureHeaderStuck(headerBounds.top > naturalHeaderTop + 0.5);
+    };
+
+    const updateFeatureLayout = () => {
+      card.style.setProperty("--feature-header-height", `${header.offsetHeight}px`);
+      updateFeatureScroll();
+    };
+
+    updateFeatureLayout();
+    const observer = new ResizeObserver(updateFeatureLayout);
+    observer.observe(header);
+    observer.observe(card);
+    window.addEventListener("scroll", updateFeatureScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateFeatureScroll);
+    };
+  }, []);
+
   return (
     <div id="top">
       <a className="skip-link" href="#main">Skip to content</a>
@@ -177,15 +228,42 @@ function App() {
 
         <section id="features" className="features shell section-spacing" aria-labelledby="features-heading">
           <h2 id="features-heading">Inside SoundDesk</h2>
-          <div className="mt-6 grid gap-3 md:grid-cols-3">
-            {features.map(({ title, description, note, icon: Icon }) => (
-              <article key={title} className="feature-card">
-                <div className="feature-icon"><Icon size={22} strokeWidth={1.6} aria-hidden="true" /></div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                {note && <p className="text-xs opacity-70">{note}</p>}
-              </article>
-            ))}
+          <div className="feature-tabs mt-6">
+            <div
+              ref={featureHeaderRef}
+              data-stuck={isFeatureHeaderStuck ? "" : undefined}
+              className="feature-tab-header border-b border-border"
+            >
+              <nav aria-labelledby="features-heading" className="preview-bar flex flex-wrap items-center gap-1">
+                {features.map(({ id, title, icon: Icon }) => (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    aria-current={activeFeatureId === id ? "location" : undefined}
+                    className={cn(
+                      tabTriggerClassName,
+                      "px-2.5 whitespace-nowrap aria-[current=location]:bg-primary/12 aria-[current=location]:text-primary sm:px-3",
+                    )}
+                    data-slot="tabs-trigger"
+                  >
+                    <Icon size={15} aria-hidden="true" />
+                    {title}
+                  </a>
+                ))}
+              </nav>
+            </div>
+            <div className="feature-panel divide-y divide-border">
+              {features.map(({ id, title, description, note, icon: Icon }) => (
+                <section key={id} id={id} aria-labelledby={`${id}-heading`}>
+                  <div className="feature-icon shrink-0"><Icon size={22} strokeWidth={1.6} aria-hidden="true" /></div>
+                  <div className="min-w-0">
+                    <h3 id={`${id}-heading`} className="text-[1.32rem] font-bold tracking-tight text-foreground">{title}</h3>
+                    <p className="mt-3">{description}</p>
+                    {note && <p className="mt-3 text-xs opacity-70">{note}</p>}
+                  </div>
+                </section>
+              ))}
+            </div>
           </div>
         </section>
 
