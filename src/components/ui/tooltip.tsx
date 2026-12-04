@@ -1,17 +1,27 @@
+import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import { cva } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const tooltipStyles = cva(
-  "pointer-events-none absolute right-0 bottom-full z-10 mb-2 inline-flex items-center gap-1 rounded-md bg-foreground px-2 py-1 text-xs font-medium text-background",
+  "inline-flex items-center gap-1 rounded-md bg-foreground px-2 py-1 text-xs font-medium text-background",
 );
+const tooltipPositionerStyles = cva("z-10");
 
-export function Tooltip({ className, ...props }: ComponentProps<"span">) {
+type TooltipContentProps = Omit<ComponentProps<typeof TooltipPrimitive.Popup>, "className"> & { className?: string };
+
+function TooltipContent({ className, ...props }: TooltipContentProps) {
   return (
-    <span
-      role="tooltip"
-      className={cn(tooltipStyles(), className)}
-      {...props}
-    />
+    <TooltipPrimitive.Portal>
+      <TooltipPrimitive.Positioner side="top" align="end" sideOffset={8} className={tooltipPositionerStyles()}>
+        <TooltipPrimitive.Popup className={cn(tooltipStyles(), className)} {...props} />
+      </TooltipPrimitive.Positioner>
+    </TooltipPrimitive.Portal>
   );
 }
+
+export const Tooltip = {
+  Root: TooltipPrimitive.Root,
+  Trigger: TooltipPrimitive.Trigger,
+  Content: TooltipContent,
+};

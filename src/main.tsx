@@ -1,13 +1,14 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  AudioLines, AudioWaveform, BookOpen, Check, CodeXml, Copy, Download, Drum, ExternalLink, Layers, Piano, Scale,
+  AudioLines, AudioWaveform, BookOpen, CodeXml, Download, Drum, ExternalLink, Layers, Piano, Scale,
   SlidersHorizontal, Terminal, Workflow,
 } from "lucide-react";
+import { DownloadCard } from "@/components/download-card";
 import { ButtonLink } from "@/components/ui/button";
-import { InputGroup } from "@/components/ui/input-group";
+import { IconBadge } from "@/components/ui/icon-badge";
+import { SectionCard } from "@/components/ui/section-card";
 import { Tabs } from "@/components/ui/tabs";
-import { Tooltip } from "@/components/ui/tooltip";
 import "./index.css";
 
 const repository = "https://github.com/fecabrera/daw";
@@ -126,8 +127,8 @@ function AppPreview() {
   return (
     <div className="app-preview min-w-0">
       <Tabs.Root defaultValue="Timeline">
-        <div className="preview-bar">
-          <Tabs.List aria-label="sounddesk screenshots" activateOnFocus className="flex-wrap">
+        <Tabs.Bar>
+          <Tabs.List aria-label="sounddesk screenshots" activateOnFocus>
             {appViews.map(({ name, icon: Icon }) => (
               <Tabs.Trigger key={name} value={name} className="px-2.5 whitespace-nowrap sm:px-3">
                 <Icon size={15} aria-hidden="true" />
@@ -135,7 +136,7 @@ function AppPreview() {
               </Tabs.Trigger>
             ))}
           </Tabs.List>
-        </div>
+        </Tabs.Bar>
         {appViews.map(({ name, file, alt }, index) => (
           <Tabs.Content key={name} value={name} className="screenshot-panel">
             <img
@@ -148,65 +149,6 @@ function AppPreview() {
           </Tabs.Content>
         ))}
       </Tabs.Root>
-    </div>
-  );
-}
-
-function DownloadChecksum({ platform, sha256 }: { platform: string; sha256: string }) {
-  const inputId = useId();
-  const inputRef = useRef<HTMLInputElement>(null);
-  const copyResetTimer = useRef<number>(undefined);
-  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
-
-  useEffect(() => () => window.clearTimeout(copyResetTimer.current), []);
-
-  async function copyChecksum() {
-    try {
-      await navigator.clipboard.writeText(sha256);
-      window.clearTimeout(copyResetTimer.current);
-      setCopyStatus("copied");
-      copyResetTimer.current = window.setTimeout(() => setCopyStatus("idle"), 2000);
-    } catch {
-      window.clearTimeout(copyResetTimer.current);
-      inputRef.current?.focus();
-      inputRef.current?.select();
-      setCopyStatus("failed");
-    }
-  }
-
-  return (
-    <div className="border-t border-border px-4 py-3 flex flex-col gap-2 text-xs text-muted-foreground">
-      <label htmlFor={inputId} className="font-medium">
-        <span className="sr-only">{platform} </span>SHA-256
-      </label>
-      <InputGroup.Root className="mt-1">
-        <InputGroup.Input
-          ref={inputRef}
-          id={inputId}
-          value={sha256}
-          readOnly
-          spellCheck={false}
-          className="font-mono"
-        />
-        <InputGroup.Button
-          onClick={copyChecksum}
-          aria-label={`Copy ${platform} SHA-256 checksum`}
-          title={copyStatus === "copied" ? undefined : "Copy checksum"}
-          className="relative w-10"
-        >
-          <Copy size={16} aria-hidden="true" />
-          {copyStatus === "copied" && (
-            <Tooltip aria-hidden="true">
-              <Check size={14} className="shrink-0" aria-hidden="true" />
-              Copied
-            </Tooltip>
-          )}
-        </InputGroup.Button>
-      </InputGroup.Root>
-      <p role="status" className={copyStatus === "failed" ? "mt-2" : "sr-only"}>
-        {copyStatus === "copied" && "Checksum copied."}
-        {copyStatus === "failed" && "Copy the selected checksum manually."}
-      </p>
     </div>
   );
 }
@@ -331,13 +273,13 @@ function App() {
 
         <section id="features" className="features shell section-spacing" aria-labelledby="features-heading">
           <h2 id="features-heading">Inside SoundDesk</h2>
-          <div className="feature-tabs mt-6">
+          <SectionCard.Root padded={false} className="feature-tabs mt-6">
             <div
               ref={featureHeaderRef}
               data-stuck={isFeatureHeaderStuck ? "" : undefined}
               className="feature-tab-header border-b border-border"
             >
-              <nav aria-labelledby="features-heading" className="preview-bar flex flex-wrap items-center gap-1">
+              <Tabs.Bar as="nav" aria-labelledby="features-heading">
                 {features.map(({ id, title, icon: Icon }) => (
                   <Tabs.Link
                     key={id}
@@ -349,12 +291,12 @@ function App() {
                     {title}
                   </Tabs.Link>
                 ))}
-              </nav>
+              </Tabs.Bar>
             </div>
             <div className="feature-panel divide-y divide-border">
               {features.map(({ id, title, description, note, icon: Icon }) => (
                 <section key={id} id={id} aria-labelledby={`${id}-heading`}>
-                  <div className="feature-icon shrink-0"><Icon size={24} strokeWidth={1.6} aria-hidden="true" /></div>
+                  <IconBadge icon={Icon} size="large" />
                   <div className="min-w-0">
                     <h3 id={`${id}-heading`} className="text-[1.32rem] font-bold tracking-tight text-foreground">{title}</h3>
                     <p className="mt-3">{description}</p>
@@ -363,48 +305,36 @@ function App() {
                 </section>
               ))}
             </div>
-          </div>
+          </SectionCard.Root>
         </section>
 
         <section id="downloads" className="shell section-spacing" aria-labelledby="downloads-heading">
-          <div className="section-card">
-            <div className="feature-icon"><Download size={22} strokeWidth={1.6} aria-hidden="true" /></div>
-            <h2 id="downloads-heading" className="mt-5">Downloads <span className="text-primary">{releaseTag}</span></h2>
+          <SectionCard.Root>
+            <SectionCard.Header icon={Download} id="downloads-heading">
+              Downloads <span className="text-primary">{releaseTag}</span>
+            </SectionCard.Header>
             <ul role="list" className="mt-6 grid gap-3 md:grid-cols-3">
               {releaseDownloads.map(({ platform, icon, details, fileSuffix, sha256 }) => (
-                <li key={platform} className="flex min-w-0 flex-col rounded-lg border border-border bg-background/35">
-                  <a
-                    className="flex flex-1 items-center gap-4 rounded-t-lg p-4 transition-colors hover:bg-primary/8"
-                    href={`${repository}/releases/download/${releaseTag}/SoundDesk-${releaseTag}-${fileSuffix}`}
-                  >
-                    <img
-                      src={`${base}images/platforms/${icon}.svg`}
-                      width="24"
-                      height="24"
-                      alt=""
-                      className="size-6 shrink-0 object-contain invert"
-                    />
-                    <span className="flex-1 gap-1">
-                      <span className="block font-semibold">{platform}</span>
-                      <span className="block text-sm text-muted-foreground">{details}</span>
-                    </span>
-                    <Download size={20} className="shrink-0 text-primary" aria-hidden="true" />
-                  </a>
-                  <DownloadChecksum platform={platform} sha256={sha256} />
-                </li>
+                <DownloadCard
+                  key={platform}
+                  platform={platform}
+                  details={details}
+                  iconSrc={`${base}images/platforms/${icon}.svg`}
+                  href={`${repository}/releases/download/${releaseTag}/SoundDesk-${releaseTag}-${fileSuffix}`}
+                  sha256={sha256}
+                />
               ))}
             </ul>
             <a className="mt-5 inline-block text-sm text-primary underline underline-offset-4" href={releaseUrl}>
               Release details on GitHub
             </a>
-          </div>
+          </SectionCard.Root>
         </section>
 
         <section id="cli" className="shell section-spacing" aria-labelledby="cli-heading">
-          <div className="section-card cli-card">
+          <SectionCard.Root className="cli-card">
             <div>
-              <div className="feature-icon"><Terminal size={22} strokeWidth={1.6} aria-hidden="true" /></div>
-              <h2 id="cli-heading" className="mt-5">Render from the terminal</h2>
+              <SectionCard.Header icon={Terminal} id="cli-heading">Render from the terminal</SectionCard.Header>
               <p className="mt-3 text-muted-foreground">
                 The command-line interface shares the desktop app’s rendering engine.
                 Use it to inspect saved projects and export mixes, ranges or stems.
@@ -417,13 +347,12 @@ function App() {
               <div className="terminal-heading"><Terminal size={16} aria-hidden="true" /> Export a mix</div>
               <p><code><span aria-hidden="true">$ </span>daw-cli --project examples/demo project.export.mix --output mix.wav</code></p>
             </div>
-          </div>
+          </SectionCard.Root>
         </section>
 
         <section id="license" className="shell section-spacing" aria-labelledby="license-heading">
-          <div className="section-card">
-            <div className="feature-icon"><Scale size={22} strokeWidth={1.6} aria-hidden="true" /></div>
-            <h2 id="license-heading" className="mt-5">License</h2>
+          <SectionCard.Root>
+            <SectionCard.Header icon={Scale} id="license-heading">License</SectionCard.Header>
             <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
               The sounddesk desktop app, command-line tool and plugin products use the GNU General
               Public License, version 3 or later (GPL-3.0-or-later).
@@ -436,7 +365,7 @@ function App() {
               <ButtonLink variant="outline" href={`${repository}/blob/main/LICENSE`}>Read the GPL</ButtonLink>
               <ButtonLink variant="outline" href={`${repository}/blob/main/NOTICE`}>Copyright and notices</ButtonLink>
             </div>
-          </div>
+          </SectionCard.Root>
         </section>
       </main>
 

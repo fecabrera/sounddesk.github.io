@@ -1,14 +1,24 @@
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
+import { useRender } from "@base-ui/react/use-render";
 import { cva } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
-const tabsListStyles = cva("flex items-center gap-1");
+const tabsBarStyles = cva("flex flex-wrap items-center gap-1 px-0.5 pb-2");
+const tabsListStyles = cva("flex w-full flex-wrap items-center gap-1");
 const tabTriggerStyles = cva([
   "inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
   "data-active:bg-primary/12 data-active:text-primary",
   "aria-[current=location]:bg-primary/12 aria-[current=location]:text-primary",
 ]);
+
+function TabsBar({ as = "div", className, ref, ...props }: ComponentProps<"nav"> & { as?: "div" | "nav" }) {
+  return useRender({
+    defaultTagName: as,
+    ref,
+    props: { "data-slot": "tabs-bar", className: cn(tabsBarStyles(), className), ...props },
+  });
+}
 
 type TabsListProps = Omit<ComponentProps<typeof TabsPrimitive.List>, "className"> & { className?: string };
 
@@ -34,6 +44,7 @@ function TabLink({ className, ...props }: ComponentProps<"a">) {
 
 export const Tabs = {
   Root: TabsPrimitive.Root,
+  Bar: TabsBar,
   List: TabsList,
   Trigger: TabsTrigger,
   Content: TabsPrimitive.Panel,
