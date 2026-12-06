@@ -1,4 +1,4 @@
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/outfit";
 @import "@fontsource-variable/space-grotesk";
 @import "tailwindcss";
 
@@ -9,7 +9,7 @@
   --color-primary: #dcfa72;
   --color-primary-foreground: #181c0c;
   --color-border: #373a31;
-  --font-sans: "Inter Variable", sans-serif;
+  --font-sans: "Outfit Variable", sans-serif;
   --font-display: "Space Grotesk Variable", sans-serif;
 }
 

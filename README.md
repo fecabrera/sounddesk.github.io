@@ -21,4 +21,4 @@ Pull requests targeting `main` run the production build. A push to `main` builds
 
 ## Content and assets
 
-Project and documentation links point to the [DAW source repository](https://github.com/fecabrera/daw). The preview images are WebP versions of the DAW repository's [user-guide screenshots](https://github.com/fecabrera/daw/tree/main/docs/assets/screenshots). Space Grotesk and Inter are served locally through Fontsource under the SIL Open Font License.
+Project and documentation links point to the [DAW source repository](https://github.com/fecabrera/daw). The preview images are WebP versions of the DAW repository's [user-guide screenshots](https://github.com/fecabrera/daw/tree/main/docs/assets/screenshots). Space Grotesk and Outfit are served locally through Fontsource under the SIL Open Font License.
