@@ -5,10 +5,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import { InputGroup } from "@/components/ui/input-group";
 import { Tooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import {ButtonLink} from "@/components/ui/button";
 
 const downloadCardStyles = cva("flex min-w-0 flex-col rounded-lg border border-border bg-background/35");
 const downloadActionStyles = cva(
-  "flex items-center transition-colors hover:bg-primary/8 focus-visible:z-10",
+  "flex items-center transition-colors",
   {
     variants: {
       part: {
@@ -18,9 +19,9 @@ const downloadActionStyles = cva(
     },
   },
 );
-const platformMenuStyles = cva("min-w-48 rounded-lg border border-border bg-[#1b1f16] p-1 shadow-lg");
+const platformMenuStyles = cva("flex-col min-w-40 rounded-lg border border-border bg-[#1b1f16] p-1 shadow-lg");
 const platformItemStyles = cva(
-  "relative cursor-default rounded-md px-3 py-2 pr-9 text-sm outline-none data-highlighted:bg-primary/12 data-highlighted:text-primary",
+  "flex items-center cursor-default rounded-md gap-3 px-3 py-2 text-sm outline-none data-highlighted:bg-primary/12 data-highlighted:text-primary",
 );
 const checksumStyles = cva("flex flex-col gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground");
 
@@ -106,7 +107,7 @@ export function DownloadCard({
   return (
     <div className={cn(downloadCardStyles(), className)}>
       <div role="group" aria-label="Download controls" className="flex">
-        <a className={downloadActionStyles({ part: "download" })} href={href} aria-label={`Download for ${platform}`}>
+        <div className={downloadActionStyles({ part: "download" })}>
           <img src={iconSrc} width="24" height="24" alt="" className="size-6 shrink-0 object-contain invert" />
 
           <span className="min-w-0 flex-1" aria-live="polite">
@@ -117,8 +118,10 @@ export function DownloadCard({
             {/*</span>*/}
           </span>
 
-          <Download size={18} className="shrink-0 text-primary" aria-hidden="true" />
-        </a>
+          <ButtonLink href={href} aria-label={`Download for ${platform}`}>
+            <Download className="shrink-0" aria-hidden="true" /> Download
+          </ButtonLink>
+        </div>
 
         <Menu.Root modal={false}>
           <Menu.Trigger className={downloadActionStyles({ part: "picker" })} aria-label="Choose download platform">
@@ -136,10 +139,12 @@ export function DownloadCard({
                       closeOnClick
                       className={platformItemStyles()}
                     >
-                      <span className="block font-medium">{option.platform}</span>
-                      <span className="block text-xs text-muted-foreground">{option.details}</span>
+                      <div className="grow">
+                        <span className="block font-medium">{option.platform}</span>
+                        <span className="block text-xs text-muted-foreground">{option.details}</span>
+                      </div>
 
-                      <Menu.RadioItemIndicator className="absolute top-3 right-3 text-primary">
+                      <Menu.RadioItemIndicator className="text-primary">
                         <Check size={16} aria-hidden="true" />
                       </Menu.RadioItemIndicator>
                     </Menu.RadioItem>

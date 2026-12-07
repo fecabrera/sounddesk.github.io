@@ -43,7 +43,7 @@ function AppPreview() {
         <Tabs.Bar>
           <Tabs.List aria-label="sounddesk screenshots" activateOnFocus>
             {appViews.map(({ name, icon: Icon }) => (
-              <Tabs.Trigger key={name} value={name} className="px-2.5 whitespace-nowrap sm:px-3">
+              <Tabs.Trigger key={name} value={name} className="whitespace-nowrap sm:px-3">
                 <Icon size={15} aria-hidden="true" />
                 {name}
               </Tabs.Trigger>
@@ -72,19 +72,23 @@ export function HeroSection() {
       <div className="shell hero-layout">
         <div className="hero-copy">
           <h1 id="hero-heading">Make music.<br /><span>Shape your sound.</span></h1>
+
           <p className="hero-description">
             SoundDesk is an open-source digital audio workstation for recording, arranging and mixing music.
             Built in Rust for macOS, Windows and Linux.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+
+          <div className="mt-8 flex flex-wrap gap-2">
             <ButtonLink href="#downloads">
               <Download aria-hidden="true" /> Downloads
             </ButtonLink>
+
             <ButtonLink variant="ghost" href="#features">
               <ChevronDown aria-hidden="true" /> See features
             </ButtonLink>
           </div>
         </div>
+
         <AppPreview />
       </div>
     </section>
