@@ -18,16 +18,16 @@ export function useLandingNavigation() {
     const featureSections = card.querySelectorAll(".feature-panel > section");
     const updateScroll = () => {
       const siteHeaderBottom = siteHeader.getBoundingClientRect().bottom + 1;
-      const activeSection = mainSections.find(section => {
-        const bounds = section.getBoundingClientRect();
-        return bounds.top <= siteHeaderBottom && bounds.bottom > siteHeaderBottom;
-      });
-      const lastSection = mainSections.at(-1);
-      const lastSectionTop = lastSection?.getBoundingClientRect().top ?? Infinity;
+      const sectionPositions = mainSections.map(section => ({ id: section.id, bounds: section.getBoundingClientRect() }));
+      const lastSectionTop = sectionPositions.at(-1)?.bounds.top ?? Infinity;
       const atPageEnd = window.scrollY > 0
         && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
       const lastSectionIsBelowHeader = lastSectionTop > siteHeaderBottom && lastSectionTop < window.innerHeight;
-      setActiveSiteSectionId(atPageEnd && lastSectionIsBelowHeader ? lastSection?.id : activeSection?.id);
+      const activeSections = atPageEnd && lastSectionIsBelowHeader
+        ? sectionPositions.filter(({ bounds }) => Math.abs(bounds.top - lastSectionTop) <= 1)
+        : sectionPositions.filter(({ bounds }) => bounds.top <= siteHeaderBottom && bounds.bottom > siteHeaderBottom);
+      const linkedSection = activeSections.find(({ id }) => window.location.hash === `#${id}`);
+      setActiveSiteSectionId((linkedSection ?? activeSections[0])?.id);
 
       const headerBounds = header.getBoundingClientRect();
       const naturalHeaderTop = card.getBoundingClientRect().top + card.clientTop;
@@ -55,10 +55,12 @@ export function useLandingNavigation() {
     for (const section of mainSections) observer.observe(section);
     window.addEventListener("scroll", updateScroll, { passive: true });
     window.addEventListener("resize", updateScroll);
+    window.addEventListener("hashchange", updateScroll);
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", updateScroll);
       window.removeEventListener("resize", updateScroll);
+      window.removeEventListener("hashchange", updateScroll);
     };
   }, []);
 

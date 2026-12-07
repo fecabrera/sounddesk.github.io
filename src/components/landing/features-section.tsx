@@ -54,7 +54,7 @@ export function FeaturesSection({ featureHeaderRef, activeFeatureId, isFeatureHe
                 key={id}
                 href={`#${id}`}
                 aria-current={activeFeatureId === id ? "location" : undefined}
-                className="px-2.5 whitespace-nowrap sm:px-3"
+                className="whitespace-nowrap sm:px-3"
               >
                 <Icon size={15} aria-hidden="true" />
                 {title}
@@ -62,14 +62,15 @@ export function FeaturesSection({ featureHeaderRef, activeFeatureId, isFeatureHe
             ))}
           </Tabs.Bar>
         </div>
+
         <div className="feature-panel divide-y divide-border">
           {features.map(({ id, title, description, note, icon: Icon }) => (
             <section key={id} id={id} aria-labelledby={`${id}-heading`}>
               <IconBadge icon={Icon} size="large" />
               <div className="min-w-0">
                 <h3 id={`${id}-heading`} className="text-[1.32rem] font-bold tracking-tight text-foreground">{title}</h3>
-                <p className="mt-3">{description}</p>
-                {note && <p className="mt-3 text-xs opacity-70">{note}</p>}
+                <p className="mt-1">{description}</p>
+                {note && <p className="mt-1 text-xs opacity-70">{note}</p>}
               </div>
             </section>
           ))}

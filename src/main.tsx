@@ -1,5 +1,4 @@
 import { createRoot } from "react-dom/client";
-import { CliSection } from "@/components/landing/cli-section";
 import { DownloadsSection } from "@/components/landing/downloads-section";
 import { FeaturesSection } from "@/components/landing/features-section";
 import { HeroSection } from "@/components/landing/hero-section";
@@ -24,9 +23,10 @@ function App() {
           activeFeatureId={activeFeatureId}
           isFeatureHeaderStuck={isFeatureHeaderStuck}
         />
-        <DownloadsSection />
-        <CliSection />
-        <LicenseSection />
+        <div className="shell section-spacing grid gap-8 md:grid-cols-2">
+          <LicenseSection />
+          <DownloadsSection />
+        </div>
       </main>
       <SiteFooter />
     </div>

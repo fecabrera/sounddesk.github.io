@@ -13,10 +13,10 @@ const sectionCardStyles = cva(
     defaultVariants: { padded: true },
   },
 );
-const sectionCardHeadingStyles = cva("mt-5 text-[clamp(1.85rem,4vw,2.45rem)]");
+const sectionCardHeadingStyles = cva("text-[clamp(1.85rem,4vw,2.45rem)]");
 
 type SectionCardRootProps = ComponentProps<"div"> & VariantProps<typeof sectionCardStyles>;
-type SectionCardHeaderProps = ComponentProps<"h2"> & { icon: LucideIcon };
+type SectionCardHeaderProps = ComponentProps<"h2"> & { icon?: LucideIcon };
 
 function SectionCardRoot({ className, padded, ...props }: SectionCardRootProps) {
   return <div className={cn(sectionCardStyles({ padded }), className)} {...props} />;
@@ -25,7 +25,7 @@ function SectionCardRoot({ className, padded, ...props }: SectionCardRootProps) 
 function SectionCardHeader({ icon, className, ...props }: SectionCardHeaderProps) {
   return (
     <header>
-      <IconBadge icon={icon} />
+      {icon && <IconBadge icon={icon} />}
       <h2 className={cn(sectionCardHeadingStyles(), className)} {...props} />
     </header>
   );

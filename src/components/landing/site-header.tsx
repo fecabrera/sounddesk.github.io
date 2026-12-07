@@ -38,6 +38,7 @@ export function SiteHeader({ siteHeaderRef, activeSiteSectionId }: SiteHeaderPro
             Docs <ExternalLink size={14} aria-hidden="true" />
           </a>
         </nav>
+
         <ButtonLink
           variant="ghost"
           href={repository}

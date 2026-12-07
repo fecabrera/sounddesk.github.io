@@ -1,7 +1,7 @@
-import { AudioLines, BookOpen, Download, Drum, Layers, Piano, SlidersHorizontal } from "lucide-react";
+import { AudioLines, ChevronDown, Download, Drum, Layers, Piano, SlidersHorizontal } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Tabs } from "@/components/ui/tabs";
-import { base, docs } from "@/lib/site";
+import { base } from "@/lib/site";
 
 const appViews = [
   {
@@ -80,8 +80,8 @@ export function HeroSection() {
             <ButtonLink href="#downloads">
               <Download aria-hidden="true" /> Downloads
             </ButtonLink>
-            <ButtonLink variant="outline" href={`${docs}/README.md`}>
-              <BookOpen aria-hidden="true" /> Read the guide
+            <ButtonLink variant="ghost" href="#features">
+              <ChevronDown aria-hidden="true" /> See features
             </ButtonLink>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { useState } from "react";
 import { DownloadCard } from "@/components/download-card";
 import { SectionCard } from "@/components/ui/section-card";
 import { base, repository } from "@/lib/site";
@@ -29,26 +29,43 @@ const releaseDownloads = [
   },
 ];
 
+type PlatformNavigator = Pick<Navigator, "platform" | "userAgent" | "maxTouchPoints"> & {
+  userAgentData?: { platform?: string };
+};
+
+function detectPlatform(browser: PlatformNavigator) {
+  const platform = `${browser.userAgentData?.platform ?? ""} ${browser.platform} ${browser.userAgent}`;
+  if (/Android|CrOS|Chrome OS|iPhone|iPad|iPod/i.test(platform)) return undefined;
+  if (browser.platform === "MacIntel" && browser.maxTouchPoints > 1) return undefined;
+  if (/Windows|Win32|Win64/i.test(platform)) return "Windows";
+  if (/Macintosh|MacIntel|MacPPC|macOS|Mac OS/i.test(platform)) return "macOS";
+  if (/Linux/i.test(platform)) return "Linux";
+  return undefined;
+}
+
 export function DownloadsSection() {
+  const [platform, setPlatform] = useState<string>(() => detectPlatform(navigator) ?? releaseDownloads[0].platform);
+  const download = releaseDownloads.find(option => option.platform === platform) ?? releaseDownloads[0];
+
   return (
-    <section id="downloads" className="shell section-spacing" aria-labelledby="downloads-heading">
-      <SectionCard.Root>
-        <SectionCard.Header icon={Download} id="downloads-heading">
+    <section id="downloads" className="flex min-w-0 flex-col" aria-labelledby="downloads-heading">
+      <SectionCard.Root className="flex-1">
+        <SectionCard.Header id="downloads-heading">
           Downloads <span className="text-primary">{releaseTag}</span>
         </SectionCard.Header>
-        <ul role="list" className="mt-6 grid gap-3 md:grid-cols-3">
-          {releaseDownloads.map(({ platform, icon, details, fileSuffix, sha256 }) => (
-            <DownloadCard
-              key={platform}
-              platform={platform}
-              details={details}
-              iconSrc={`${base}images/platforms/${icon}.svg`}
-              href={`${repository}/releases/download/${releaseTag}/SoundDesk-${releaseTag}-${fileSuffix}`}
-              sha256={sha256}
-            />
-          ))}
-        </ul>
-        <a className="mt-5 inline-block text-sm text-primary underline underline-offset-4" href={releaseUrl}>
+
+        <DownloadCard
+          className="mt-6"
+          platform={download.platform}
+          details={download.details}
+          iconSrc={`${base}images/platforms/${download.icon}.svg`}
+          href={`${repository}/releases/download/${releaseTag}/SoundDesk-${releaseTag}-${download.fileSuffix}`}
+          sha256={download.sha256}
+          platforms={releaseDownloads}
+          onPlatformChange={setPlatform}
+        />
+
+        <a className="mt-5 inline-block text-sm text-center text-primary underline underline-offset-4" href={releaseUrl}>
           Release details on GitHub
         </a>
       </SectionCard.Root>

@@ -1,12 +1,26 @@
+import { Menu } from "@base-ui/react/menu";
 import { cva } from "class-variance-authority";
-import { Check, Copy, Download } from "lucide-react";
+import { Check, ChevronDown, Copy, Download } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { InputGroup } from "@/components/ui/input-group";
 import { Tooltip } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 
 const downloadCardStyles = cva("flex min-w-0 flex-col rounded-lg border border-border bg-background/35");
-const downloadLinkStyles = cva(
-  "flex flex-1 items-center gap-4 rounded-t-lg p-4 transition-colors hover:bg-primary/8",
+const downloadActionStyles = cva(
+  "flex items-center transition-colors hover:bg-primary/8 focus-visible:z-10",
+  {
+    variants: {
+      part: {
+        download: "min-w-0 flex-1 gap-3 rounded-tl-lg p-4",
+        picker: "w-11 shrink-0 justify-center rounded-tr-lg border-l border-border text-primary data-popup-open:bg-primary/12",
+      },
+    },
+  },
+);
+const platformMenuStyles = cva("min-w-48 rounded-lg border border-border bg-[#1b1f16] p-1 shadow-lg");
+const platformItemStyles = cva(
+  "relative cursor-default rounded-md px-3 py-2 pr-9 text-sm outline-none data-highlighted:bg-primary/12 data-highlighted:text-primary",
 );
 const checksumStyles = cva("flex flex-col gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground");
 
@@ -16,6 +30,9 @@ type DownloadCardProps = {
   iconSrc: string;
   href: string;
   sha256: string;
+  className?: string;
+  platforms: readonly { platform: string; details: string }[];
+  onPlatformChange: (platform: string) => void;
 };
 
 function DownloadChecksum({ platform, sha256 }: Pick<DownloadCardProps, "platform" | "sha256">) {
@@ -31,6 +48,7 @@ function DownloadChecksum({ platform, sha256 }: Pick<DownloadCardProps, "platfor
   async function copyChecksum() {
     try {
       await navigator.clipboard.writeText(sha256);
+      if (!inputRef.current) return;
       window.clearTimeout(copyResetTimer.current);
       setCopyStatus("copied");
       copyResetTimer.current = window.setTimeout(() => setCopyStatus("idle"), 2000);
@@ -81,18 +99,49 @@ function DownloadChecksum({ platform, sha256 }: Pick<DownloadCardProps, "platfor
   );
 }
 
-export function DownloadCard({ platform, details, iconSrc, href, sha256 }: DownloadCardProps) {
+export function DownloadCard({
+  platform, details, iconSrc, href, sha256, className, platforms, onPlatformChange,
+}: DownloadCardProps) {
   return (
-    <li className={downloadCardStyles()}>
-      <a className={downloadLinkStyles()} href={href}>
-        <img src={iconSrc} width="24" height="24" alt="" className="size-6 shrink-0 object-contain invert" />
-        <span className="flex-1">
-          <span className="block font-semibold">{platform}</span>
-          <span className="block text-sm text-muted-foreground">{details}</span>
-        </span>
-        <Download size={20} className="shrink-0 text-primary" aria-hidden="true" />
-      </a>
-      <DownloadChecksum platform={platform} sha256={sha256} />
-    </li>
+    <div className={cn(downloadCardStyles(), className)}>
+      <div role="group" aria-label="Download controls" className="flex">
+        <a className={downloadActionStyles({ part: "download" })} href={href} aria-label={`Download for ${platform}`}>
+          <img src={iconSrc} width="24" height="24" alt="" className="size-6 shrink-0 object-contain invert" />
+          <span className="min-w-0 flex-1" aria-live="polite">
+            <span className="block font-semibold">{platform}</span>
+            <span className="block text-sm text-muted-foreground">{details}</span>
+          </span>
+          <Download size={18} className="shrink-0 text-primary" aria-hidden="true" />
+        </a>
+        <Menu.Root modal={false}>
+          <Menu.Trigger className={downloadActionStyles({ part: "picker" })} aria-label="Choose download platform">
+            <ChevronDown size={18} aria-hidden="true" />
+          </Menu.Trigger>
+          <Menu.Portal>
+            <Menu.Positioner align="end" sideOffset={8} className="z-30">
+              <Menu.Popup className={platformMenuStyles()}>
+                <Menu.RadioGroup value={platform} onValueChange={onPlatformChange}>
+                  {platforms.map(option => (
+                    <Menu.RadioItem
+                      key={option.platform}
+                      value={option.platform}
+                      closeOnClick
+                      className={platformItemStyles()}
+                    >
+                      <span className="block font-medium">{option.platform}</span>
+                      <span className="block text-xs text-muted-foreground">{option.details}</span>
+                      <Menu.RadioItemIndicator className="absolute top-3 right-3 text-primary">
+                        <Check size={16} aria-hidden="true" />
+                      </Menu.RadioItemIndicator>
+                    </Menu.RadioItem>
+                  ))}
+                </Menu.RadioGroup>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu.Root>
+      </div>
+      <DownloadChecksum key={platform} platform={platform} sha256={sha256} />
+    </div>
   );
 }
