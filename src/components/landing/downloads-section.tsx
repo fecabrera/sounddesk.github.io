@@ -7,23 +7,23 @@ const releaseTag = "v0.1.2";
 const releaseUrl = `${repository}/releases/tag/${releaseTag}`;
 const releaseDownloads = [
   {
-    platform: "macOS",
+    platform: "macOS (Apple Silicon)",
     icon: "apple",
-    details: "Apple silicon · DMG",
+    details: "DMG",
     fileSuffix: "macos-arm64.dmg",
     sha256: "fecc02dc92db155daec583c79a2dbcb25129ce7c9d04d4bb602700a4ba4049be",
   },
   {
-    platform: "Windows",
+    platform: "Windows 64-bit",
     icon: "windows",
-    details: "x64 · ZIP",
+    details: "ZIP",
     fileSuffix: "windows-x86_64.zip",
     sha256: "a3ccd885158bbc3f65dd6d128178f5e9c80cfea82f8aadfe473bfeca0c935e01",
   },
   {
-    platform: "Linux",
+    platform: "Linux 64-bit",
     icon: "linux",
-    details: "x64 · Tarball",
+    details: "Tarball",
     fileSuffix: "linux-x86_64.tar.gz",
     sha256: "19df99441fca52247e079af64a6404e11196a24e820ae5742e4bc01347bf3d59",
   },
@@ -66,7 +66,7 @@ export function DownloadsSection() {
         />
 
         <a className="mt-5 inline-block text-sm text-center text-primary underline underline-offset-4" href={releaseUrl}>
-          Release details on GitHub
+          Release notes
         </a>
       </SectionCard.Root>
     </section>

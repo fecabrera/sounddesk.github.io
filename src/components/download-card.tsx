@@ -65,6 +65,7 @@ function DownloadChecksum({ platform, sha256 }: Pick<DownloadCardProps, "platfor
       <label htmlFor={inputId} className="font-medium">
         <span className="sr-only">{platform} </span>SHA-256
       </label>
+
       <InputGroup.Root className="mt-1">
         <InputGroup.Input
           ref={inputRef}
@@ -107,16 +108,23 @@ export function DownloadCard({
       <div role="group" aria-label="Download controls" className="flex">
         <a className={downloadActionStyles({ part: "download" })} href={href} aria-label={`Download for ${platform}`}>
           <img src={iconSrc} width="24" height="24" alt="" className="size-6 shrink-0 object-contain invert" />
+
           <span className="min-w-0 flex-1" aria-live="polite">
-            <span className="block font-semibold">{platform}</span>
-            <span className="block text-sm text-muted-foreground">{details}</span>
+            {/*<span className="flex items-baseline gap-1 grow" aria-live="polite">*/}
+              <span className="block font-semibold">{platform}</span>
+              {/*<span className="text-muted-foreground">·</span>*/}
+              <span className="text-sm text-muted-foreground">{details}</span>
+            {/*</span>*/}
           </span>
+
           <Download size={18} className="shrink-0 text-primary" aria-hidden="true" />
         </a>
+
         <Menu.Root modal={false}>
           <Menu.Trigger className={downloadActionStyles({ part: "picker" })} aria-label="Choose download platform">
             <ChevronDown size={18} aria-hidden="true" />
           </Menu.Trigger>
+
           <Menu.Portal>
             <Menu.Positioner align="end" sideOffset={8} className="z-30">
               <Menu.Popup className={platformMenuStyles()}>
@@ -130,6 +138,7 @@ export function DownloadCard({
                     >
                       <span className="block font-medium">{option.platform}</span>
                       <span className="block text-xs text-muted-foreground">{option.details}</span>
+
                       <Menu.RadioItemIndicator className="absolute top-3 right-3 text-primary">
                         <Check size={16} aria-hidden="true" />
                       </Menu.RadioItemIndicator>
@@ -141,6 +150,7 @@ export function DownloadCard({
           </Menu.Portal>
         </Menu.Root>
       </div>
+
       <DownloadChecksum key={platform} platform={platform} sha256={sha256} />
     </div>
   );
