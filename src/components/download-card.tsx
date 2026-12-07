@@ -25,18 +25,22 @@ const platformItemStyles = cva(
 );
 const checksumStyles = cva("flex flex-col gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground");
 
-type DownloadCardProps = {
+type DownloadPackage = {
+  fileSuffix: string;
   platform: string;
   details: string;
+};
+
+type DownloadCardProps = DownloadPackage & {
   iconSrc: string;
   href: string;
   sha256: string;
   className?: string;
-  platforms: readonly { platform: string; details: string }[];
-  onPlatformChange: (platform: string) => void;
+  packages: readonly DownloadPackage[];
+  onPackageChange: (fileSuffix: string) => void;
 };
 
-function DownloadChecksum({ platform, sha256 }: Pick<DownloadCardProps, "platform" | "sha256">) {
+function DownloadChecksum({ packageName, sha256 }: { packageName: string; sha256: string }) {
   const inputId = useId();
   const buttonId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -64,7 +68,7 @@ function DownloadChecksum({ platform, sha256 }: Pick<DownloadCardProps, "platfor
   return (
     <div className={checksumStyles()}>
       <label htmlFor={inputId} className="font-medium">
-        <span className="sr-only">{platform} </span>SHA-256
+        <span className="sr-only">{packageName} </span>SHA-256
       </label>
 
       <InputGroup.Root className="mt-1">
@@ -82,7 +86,7 @@ function DownloadChecksum({ platform, sha256 }: Pick<DownloadCardProps, "platfor
             render={<InputGroup.Button className="w-10" />}
             onClick={copyChecksum}
             closeOnClick={false}
-            aria-label={`Copy ${platform} SHA-256 checksum`}
+            aria-label={`Copy ${packageName} SHA-256 checksum`}
             title={copied ? undefined : "Copy checksum"}
           >
             <Copy size={16} aria-hidden="true" />
@@ -102,8 +106,10 @@ function DownloadChecksum({ platform, sha256 }: Pick<DownloadCardProps, "platfor
 }
 
 export function DownloadCard({
-  platform, details, iconSrc, href, sha256, className, platforms, onPlatformChange,
+  fileSuffix, platform, details, iconSrc, href, sha256, className, packages, onPackageChange,
 }: DownloadCardProps) {
+  const packageName = `${platform} (${details})`;
+
   return (
     <div className={cn(downloadCardStyles(), className)}>
       <div role="group" aria-label="Download controls" className="flex">
@@ -118,24 +124,24 @@ export function DownloadCard({
             {/*</span>*/}
           </span>
 
-          <ButtonLink href={href} aria-label={`Download for ${platform}`}>
+          <ButtonLink href={href} aria-label={`Download for ${packageName}`}>
             <Download className="shrink-0" aria-hidden="true" /> Download
           </ButtonLink>
         </div>
 
         <Menu.Root modal={false}>
-          <Menu.Trigger className={downloadActionStyles({ part: "picker" })} aria-label="Choose download platform">
+          <Menu.Trigger className={downloadActionStyles({ part: "picker" })} aria-label="Choose download package">
             <ChevronDown size={18} aria-hidden="true" />
           </Menu.Trigger>
 
           <Menu.Portal>
             <Menu.Positioner align="end" sideOffset={8} className="z-30">
               <Menu.Popup className={platformMenuStyles()}>
-                <Menu.RadioGroup value={platform} onValueChange={onPlatformChange}>
-                  {platforms.map(option => (
+                <Menu.RadioGroup value={fileSuffix} onValueChange={onPackageChange}>
+                  {packages.map(option => (
                     <Menu.RadioItem
-                      key={option.platform}
-                      value={option.platform}
+                      key={option.fileSuffix}
+                      value={option.fileSuffix}
                       closeOnClick
                       className={platformItemStyles()}
                     >
@@ -156,7 +162,7 @@ export function DownloadCard({
         </Menu.Root>
       </div>
 
-      <DownloadChecksum key={platform} platform={platform} sha256={sha256} />
+      <DownloadChecksum key={fileSuffix} packageName={packageName} sha256={sha256} />
     </div>
   );
 }
