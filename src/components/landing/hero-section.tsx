@@ -14,13 +14,17 @@ const appViews = [
     name: "Beat editor",
     file: "beat-editor",
     icon: Drum,
-    alt: "sounddesk beat editor with separate kick, snare and hi-hat patterns",
+    alt: "SoundDesk Beat editor showing a three-subtrack step sequence in dark and light themes",
+    width: 2580,
+    height: 1516,
   },
   {
     name: "MIDI editor",
     file: "midi-editor",
     icon: Piano,
-    alt: "sounddesk MIDI editor showing a D minor piano roll beneath the timeline",
+    alt: "SoundDesk MIDI editor showing the same piano roll and scale controls in dark and light themes",
+    width: 2580,
+    height: 1516,
   },
   {
     name: "Instrument",
@@ -50,13 +54,13 @@ function AppPreview() {
             ))}
           </Tabs.List>
         </Tabs.Bar>
-        {appViews.map(({ name, file, alt }, index) => (
+        {appViews.map(({ name, file, alt, width = 1728, height = 1010 }, index) => (
           <Tabs.Content key={name} value={name} className="screenshot-panel">
             <img
               src={`${base}images/${file}.webp`}
               alt={alt}
-              width="1728"
-              height="1010"
+              width={width}
+              height={height}
               fetchPriority={index === 0 ? "high" : "auto"}
             />
           </Tabs.Content>
