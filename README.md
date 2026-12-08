@@ -1,6 +1,6 @@
 # sounddesk landing page
 
-A one-page introduction to sounddesk for music producers and developers. The site uses React, TypeScript, Vite, Tailwind CSS and locally stored shadcn-style components built on Base UI.
+A one-page introduction to sounddesk for music producers and developers. The site uses React, TypeScript, Vite, Tailwind CSS and shadcn/ui Base Nova components customized for SoundDesk. Interactive components use Base UI primitives.
 
 ## Run locally
 

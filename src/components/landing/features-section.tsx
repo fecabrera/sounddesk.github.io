@@ -1,7 +1,7 @@
 import { AudioLines, AudioWaveform, Piano, SlidersHorizontal } from "lucide-react";
 import type { Ref } from "react";
 import { IconBadge } from "@/components/ui/icon-badge";
-import { SectionCard } from "@/components/ui/section-card";
+import { Card } from "@/components/ui/card";
 import { Tabs } from "@/components/ui/tabs";
 
 const features = [
@@ -42,7 +42,7 @@ export function FeaturesSection({ featureHeaderRef, activeFeatureId, isFeatureHe
   return (
     <section id="features" className="features shell section-spacing" aria-labelledby="features-heading">
       <h2 id="features-heading">Inside SoundDesk</h2>
-      <SectionCard.Root padded={false} className="feature-tabs mt-6">
+      <Card.Root variant="flush" className="feature-tabs mt-6">
         <div
           ref={featureHeaderRef}
           data-stuck={isFeatureHeaderStuck ? "" : undefined}
@@ -75,7 +75,7 @@ export function FeaturesSection({ featureHeaderRef, activeFeatureId, isFeatureHe
             </section>
           ))}
         </div>
-      </SectionCard.Root>
+      </Card.Root>
     </section>
   );
 }

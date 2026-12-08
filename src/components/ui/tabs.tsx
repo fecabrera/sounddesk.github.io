@@ -12,6 +12,10 @@ const tabTriggerStyles = cva([
   "aria-[current=location]:bg-primary/12 aria-[current=location]:text-primary",
 ]);
 
+function TabsRoot(props: ComponentProps<typeof TabsPrimitive.Root>) {
+  return <TabsPrimitive.Root data-slot="tabs" {...props} />;
+}
+
 function TabsBar({ as = "div", className, ref, ...props }: ComponentProps<"nav"> & { as?: "div" | "nav" }) {
   return useRender({
     defaultTagName: as,
@@ -38,15 +42,23 @@ function TabsTrigger({ className, ...props }: TabsTriggerProps) {
   );
 }
 
-function TabLink({ className, ...props }: ComponentProps<"a">) {
-  return <a data-slot="tabs-trigger" className={cn(tabTriggerStyles(), className)} {...props} />;
+function TabsContent(props: ComponentProps<typeof TabsPrimitive.Panel>) {
+  return <TabsPrimitive.Panel data-slot="tabs-content" {...props} />;
+}
+
+function TabsLink({ className, ref, ...props }: ComponentProps<"a">) {
+  return useRender({
+    defaultTagName: "a",
+    ref,
+    props: { "data-slot": "tabs-trigger", className: cn(tabTriggerStyles(), className), ...props },
+  });
 }
 
 export const Tabs = {
-  Root: TabsPrimitive.Root,
+  Root: TabsRoot,
   Bar: TabsBar,
   List: TabsList,
   Trigger: TabsTrigger,
-  Content: TabsPrimitive.Panel,
-  Link: TabLink,
+  Content: TabsContent,
+  Link: TabsLink,
 };

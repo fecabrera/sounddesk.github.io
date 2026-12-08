@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { DownloadCard } from "@/components/download-card";
-import { SectionCard } from "@/components/ui/section-card";
+import { Card } from "@/components/ui/card";
 import { base, repository } from "@/lib/site";
 
 const releaseTag = "v0.1.3";
@@ -8,41 +8,41 @@ const releaseUrl = `${repository}/releases/tag/${releaseTag}`;
 const releaseDownloads = [
   {
     os: "macos",
-    platform: "macOS (Apple Silicon)",
+    platform: "macOS",
     icon: "apple",
-    details: "DMG",
+    details: "DMG (Apple Silicon)",
     fileSuffix: "macos-arm64.dmg",
     sha256: "151b9f27bf16c4c96af428dccc72e4f51ee67a440d016e30fa60b517fab6e331",
   },
   {
     os: "windows",
-    platform: "Windows 64-bit",
+    platform: "Windows",
     icon: "windows",
-    details: "ZIP",
+    details: "ZIP (x64)",
     fileSuffix: "windows-x86_64.zip",
     sha256: "0c9c31a64cf8bc460c5bc5673b8c93f72b8a78d32eb2d834ad3d36d34836c3ea",
   },
   {
     os: "linux",
-    platform: "Linux 64-bit",
+    platform: "Linux",
     icon: "linux",
-    details: "AppImage",
+    details: "AppImage (x64)",
     fileSuffix: "linux-x86_64.AppImage",
     sha256: "d9dfe3d54b3874d239652686cc9446f9837c7bc70d248efa94559a6744a3c953",
   },
   {
     os: "linux",
-    platform: "Linux 64-bit",
+    platform: "Linux",
     icon: "linux",
-    details: "Flatpak",
+    details: "Flatpak (x64)",
     fileSuffix: "linux-x86_64.flatpak",
     sha256: "4c916804e20d21291ed5c8733247a3832c82b31becf9d3653498fc7c2070d3a1",
   },
   {
     os: "linux",
-    platform: "Linux 64-bit",
+    platform: "Linux",
     icon: "linux",
-    details: "Tarball",
+    details: "Tarball (x64)",
     fileSuffix: "linux-x86_64.tar.gz",
     sha256: "76e0451824eca4e3417f811e438c4d1ac09999666d181a76b725c352b52c03e0",
   },
@@ -71,10 +71,12 @@ export function DownloadsSection() {
 
   return (
     <section id="downloads" className="flex min-w-0 flex-col" aria-labelledby="downloads-heading">
-      <SectionCard.Root className="flex-1">
-        <SectionCard.Header id="downloads-heading">
-          Downloads <span className="text-primary">{releaseTag}</span>
-        </SectionCard.Header>
+      <Card.Root className="flex-1">
+        <Card.Header>
+          <Card.Title id="downloads-heading">
+            Downloads <span className="text-primary">{releaseTag}</span>
+          </Card.Title>
+        </Card.Header>
 
         <DownloadCard
           className="mt-6"
@@ -91,7 +93,7 @@ export function DownloadsSection() {
         <a className="mt-5 inline-block text-sm text-center text-primary underline underline-offset-4" href={releaseUrl}>
           Release notes
         </a>
-      </SectionCard.Root>
+      </Card.Root>
     </section>
   );
 }

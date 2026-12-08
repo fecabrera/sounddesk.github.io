@@ -1,27 +1,24 @@
-import { Menu } from "@base-ui/react/menu";
 import { cva } from "class-variance-authority";
 import { Check, ChevronDown, Copy, Download } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
+import { Card } from "@/components/ui/card";
+import { DropdownMenu } from "@/components/ui/dropdown-menu";
 import { InputGroup } from "@/components/ui/input-group";
 import { Tooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import {ButtonLink} from "@/components/ui/button";
 
-const downloadCardStyles = cva("flex min-w-0 flex-col rounded-lg border border-border bg-background/35");
 const downloadActionStyles = cva(
   "flex items-center transition-colors",
   {
     variants: {
       part: {
         download: "min-w-0 flex-1 gap-3 rounded-tl-lg p-4",
-        picker: "w-11 shrink-0 justify-center rounded-tr-lg border-l border-border text-primary data-popup-open:bg-primary/12",
+        picker: "w-[calc(--spacing(11)-1px)] shrink-0 justify-center text-primary focus-visible:-outline-offset-4 data-popup-open:bg-primary/12",
       },
     },
   },
-);
-const platformMenuStyles = cva("flex-col min-w-40 rounded-lg border border-border bg-[#1b1f16] p-1 shadow-lg");
-const platformItemStyles = cva(
-  "flex items-center cursor-default rounded-md gap-3 px-3 py-2 text-sm outline-none data-highlighted:bg-primary/12 data-highlighted:text-primary",
 );
 const checksumStyles = cva("flex flex-col gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground");
 
@@ -111,17 +108,14 @@ export function DownloadCard({
   const packageName = `${platform} (${details})`;
 
   return (
-    <div className={cn(downloadCardStyles(), className)}>
-      <div role="group" aria-label="Download controls" className="flex">
+    <Card.Root variant="inset" className={cn("overflow-hidden", className)}>
+      <ButtonGroup.Root aria-label="Download controls" className="w-full">
         <div className={downloadActionStyles({ part: "download" })}>
           <img src={iconSrc} width="24" height="24" alt="" className="size-6 shrink-0 object-contain invert" />
 
           <span className="min-w-0 flex-1" aria-live="polite">
-            {/*<span className="flex items-baseline gap-1 grow" aria-live="polite">*/}
-              <span className="block font-semibold">{platform}</span>
-              {/*<span className="text-muted-foreground">·</span>*/}
-              <span className="text-sm text-muted-foreground">{details}</span>
-            {/*</span>*/}
+            <span className="block font-semibold">{platform}</span>
+            <span className="text-sm text-muted-foreground">{details}</span>
           </span>
 
           <ButtonLink href={href} aria-label={`Download for ${packageName}`}>
@@ -129,40 +123,29 @@ export function DownloadCard({
           </ButtonLink>
         </div>
 
-        <Menu.Root modal={false}>
-          <Menu.Trigger className={downloadActionStyles({ part: "picker" })} aria-label="Choose download package">
+        <ButtonGroup.Separator aria-hidden="true" />
+
+        <DropdownMenu.Root modal={false}>
+          <DropdownMenu.Trigger className={downloadActionStyles({ part: "picker" })} aria-label="Choose download package">
             <ChevronDown size={18} aria-hidden="true" />
-          </Menu.Trigger>
+          </DropdownMenu.Trigger>
 
-          <Menu.Portal>
-            <Menu.Positioner align="end" sideOffset={8} className="z-30">
-              <Menu.Popup className={platformMenuStyles()}>
-                <Menu.RadioGroup value={fileSuffix} onValueChange={onPackageChange}>
-                  {packages.map(option => (
-                    <Menu.RadioItem
-                      key={option.fileSuffix}
-                      value={option.fileSuffix}
-                      closeOnClick
-                      className={platformItemStyles()}
-                    >
-                      <div className="grow">
-                        <span className="block font-medium">{option.platform}</span>
-                        <span className="block text-xs text-muted-foreground">{option.details}</span>
-                      </div>
-
-                      <Menu.RadioItemIndicator className="text-primary">
-                        <Check size={16} aria-hidden="true" />
-                      </Menu.RadioItemIndicator>
-                    </Menu.RadioItem>
-                  ))}
-                </Menu.RadioGroup>
-              </Menu.Popup>
-            </Menu.Positioner>
-          </Menu.Portal>
-        </Menu.Root>
-      </div>
+          <DropdownMenu.Content align="end" sideOffset={8}>
+            <DropdownMenu.RadioGroup value={fileSuffix} onValueChange={onPackageChange}>
+              {packages.map(option => (
+                <DropdownMenu.RadioItem key={option.fileSuffix} value={option.fileSuffix} closeOnClick>
+                  <div className="grow">
+                    <span className="block font-medium">{option.platform}</span>
+                    <span className="block text-xs text-muted-foreground">{option.details}</span>
+                  </div>
+                </DropdownMenu.RadioItem>
+              ))}
+            </DropdownMenu.RadioGroup>
+          </DropdownMenu.Content>
+        </DropdownMenu.Root>
+      </ButtonGroup.Root>
 
       <DownloadChecksum key={fileSuffix} packageName={packageName} sha256={sha256} />
-    </div>
+    </Card.Root>
   );
 }

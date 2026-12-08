@@ -8,13 +8,27 @@ const tooltipStyles = cva(
 );
 const tooltipPositionerStyles = cva("z-10");
 
-type TooltipContentProps = Omit<ComponentProps<typeof TooltipPrimitive.Popup>, "className"> & { className?: string };
+function TooltipTrigger(props: ComponentProps<typeof TooltipPrimitive.Trigger>) {
+  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
+}
 
-function TooltipContent({ className, ...props }: TooltipContentProps) {
+type TooltipContentProps = Omit<ComponentProps<typeof TooltipPrimitive.Popup>, "className"> &
+  Pick<ComponentProps<typeof TooltipPrimitive.Positioner>, "align" | "alignOffset" | "side" | "sideOffset"> &
+  { className?: string };
+
+function TooltipContent({
+  align = "end", alignOffset, side = "top", sideOffset = 8, className, ...props
+}: TooltipContentProps) {
   return (
     <TooltipPrimitive.Portal>
-      <TooltipPrimitive.Positioner side="top" align="end" sideOffset={8} className={tooltipPositionerStyles()}>
-        <TooltipPrimitive.Popup className={cn(tooltipStyles(), className)} {...props} />
+      <TooltipPrimitive.Positioner
+        align={align}
+        alignOffset={alignOffset}
+        side={side}
+        sideOffset={sideOffset}
+        className={tooltipPositionerStyles()}
+      >
+        <TooltipPrimitive.Popup data-slot="tooltip-content" className={cn(tooltipStyles(), className)} {...props} />
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>
   );
@@ -22,6 +36,6 @@ function TooltipContent({ className, ...props }: TooltipContentProps) {
 
 export const Tooltip = {
   Root: TooltipPrimitive.Root,
-  Trigger: TooltipPrimitive.Trigger,
+  Trigger: TooltipTrigger,
   Content: TooltipContent,
 };
