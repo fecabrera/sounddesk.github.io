@@ -8,35 +8,31 @@ const appViews = [
     name: "Timeline",
     file: "timeline-playback",
     icon: AudioLines,
-    alt: "sounddesk timeline playing a session with audio, beat and MIDI clips, above the track effects",
+    alt: "SoundDesk timeline playing beat, audio and MIDI clips above the Effects Lane",
   },
   {
     name: "Beat editor",
     file: "beat-editor",
     icon: Drum,
-    alt: "SoundDesk Beat editor showing a three-subtrack step sequence in dark and light themes",
-    width: 2580,
-    height: 1516,
+    alt: "SoundDesk Beat editor with five drum subtracks and their step patterns",
   },
   {
     name: "MIDI editor",
     file: "midi-editor",
     icon: Piano,
-    alt: "SoundDesk MIDI editor showing the same piano roll and scale controls in dark and light themes",
-    width: 2580,
-    height: 1516,
+    alt: "SoundDesk MIDI editor showing the pad track’s notes in the piano roll below the timeline",
   },
   {
     name: "Instrument",
     file: "instrument",
     icon: Layers,
-    alt: "SoundDesk Instrument view showing three oscillators, an amplitude envelope and an effects chain",
+    alt: "SoundDesk Instrument view with controls for three layers above the Effects Lane",
   },
   {
     name: "Mixer",
     file: "mixer",
     icon: SlidersHorizontal,
-    alt: "sounddesk mixer with channel strips, the master bus, reverb and a transient shaper",
+    alt: "SoundDesk Mixer during playback with expanded drum subtracks, active meters and the Master strip",
   },
 ];
 
@@ -54,13 +50,13 @@ function AppPreview() {
             ))}
           </Tabs.List>
         </Tabs.Bar>
-        {appViews.map(({ name, file, alt, width = 1728, height = 1010 }, index) => (
+        {appViews.map(({ name, file, alt }, index) => (
           <Tabs.Content key={name} value={name} className="screenshot-panel">
             <img
               src={`${base}images/${file}.webp`}
               alt={alt}
-              width={width}
-              height={height}
+              width={3680}
+              height={2244}
               fetchPriority={index === 0 ? "high" : "auto"}
             />
           </Tabs.Content>
