@@ -3,7 +3,7 @@ import { DownloadCard } from "@/components/download-card";
 import { Card } from "@/components/ui/card";
 import { base, repository } from "@/lib/site";
 
-const releaseTag = "v0.1.4";
+const releaseTag = "v0.1.5";
 const releaseUrl = `${repository}/releases/tag/${releaseTag}`;
 const releaseDownloads = [
   {
@@ -12,7 +12,7 @@ const releaseDownloads = [
     icon: "apple",
     details: "DMG (Apple Silicon)",
     fileSuffix: "macos-arm64.dmg",
-    sha256: "71efd0bdb27e500b2b5b1545a792c6f5a35a2203bfd69288ba8cf57722bb6ba3",
+    sha256: "76d71a99f67dc052c40d6401f34c37689af4021bdad083d7c75f149b6a89aa7b",
   },
   {
     os: "windows",
@@ -20,7 +20,7 @@ const releaseDownloads = [
     icon: "windows",
     details: "ZIP (x64)",
     fileSuffix: "windows-x86_64.zip",
-    sha256: "cd3e826367798047b286f8dded5f6b097b206aa1eb2c20691af49c20857742cf",
+    sha256: "282303c7a0901cf81a4fea6c22867f7e26de1486195cf28b8f5dfaee191d13be",
   },
   {
     os: "linux",
@@ -28,7 +28,7 @@ const releaseDownloads = [
     icon: "linux",
     details: "AppImage (x64)",
     fileSuffix: "linux-x86_64.AppImage",
-    sha256: "5c5dc3ae8cde3573fca5176328149261b1e393989a0c04e77aa26b42a1399e7c",
+    sha256: "79e8c3536f0940d85d939c04f76df12a00844c3d423d2b9a6a5d05c748ea03ba",
   },
   {
     os: "linux",
@@ -36,7 +36,7 @@ const releaseDownloads = [
     icon: "linux",
     details: "Flatpak (x64)",
     fileSuffix: "linux-x86_64.flatpak",
-    sha256: "95db69ca709e9d58b3c287a0fdeefed96a3e4c040fcbf4622e5d079f64a02bb7",
+    sha256: "93cbaedf012010fdfbbffee1e2784bed0a5261bee883edd7d0c089448abd14c7",
   },
   {
     os: "linux",
@@ -44,7 +44,7 @@ const releaseDownloads = [
     icon: "linux",
     details: "Tarball (x64)",
     fileSuffix: "linux-x86_64.tar.gz",
-    sha256: "0e41cd95dc1d19e9bb44b62881b285699f1a9ee1d4f6dd1babf9339bcfb41eba",
+    sha256: "f7ab14e7460e5d11157230a99bb46d9da2c3b6ecd3c3438f32e4ca1e114fbe7f",
   },
 ];
 
