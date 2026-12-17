@@ -1,52 +1,53 @@
 import { useState } from "react";
-import { DownloadCard } from "@/components/download-card";
+import { DownloadCardContent } from "@/components/download-card";
 import { Card } from "@/components/ui/card";
+import { Tabs } from "@/components/ui/tabs";
 import { base, repository } from "@/lib/site";
 
 const releaseTag = "v0.1.5";
 const releaseUrl = `${repository}/releases/tag/${releaseTag}`;
-const releaseDownloads = [
-  {
-    os: "macos",
+const releaseDownloads = {
+  macos: {
     platform: "macOS",
     icon: "apple",
-    details: "DMG (Apple Silicon)",
-    fileSuffix: "macos-arm64.dmg",
-    sha256: "76d71a99f67dc052c40d6401f34c37689af4021bdad083d7c75f149b6a89aa7b",
+    packages: [{
+      details: "DMG (Apple Silicon)",
+      fileSuffix: "macos-arm64.dmg",
+      sha256: "76d71a99f67dc052c40d6401f34c37689af4021bdad083d7c75f149b6a89aa7b",
+    }],
   },
-  {
-    os: "windows",
+  windows: {
     platform: "Windows",
     icon: "windows",
-    details: "ZIP (x64)",
-    fileSuffix: "windows-x86_64.zip",
-    sha256: "282303c7a0901cf81a4fea6c22867f7e26de1486195cf28b8f5dfaee191d13be",
+    packages: [{
+      details: "ZIP (x64)",
+      fileSuffix: "windows-x86_64.zip",
+      sha256: "282303c7a0901cf81a4fea6c22867f7e26de1486195cf28b8f5dfaee191d13be",
+    }],
   },
-  {
-    os: "linux",
+  linux: {
     platform: "Linux",
     icon: "linux",
-    details: "AppImage (x64)",
-    fileSuffix: "linux-x86_64.AppImage",
-    sha256: "79e8c3536f0940d85d939c04f76df12a00844c3d423d2b9a6a5d05c748ea03ba",
+    packages: [
+      {
+        details: "AppImage (x64)",
+        fileSuffix: "linux-x86_64.AppImage",
+        sha256: "79e8c3536f0940d85d939c04f76df12a00844c3d423d2b9a6a5d05c748ea03ba",
+      },
+      {
+        details: "Flatpak (x64)",
+        fileSuffix: "linux-x86_64.flatpak",
+        sha256: "93cbaedf012010fdfbbffee1e2784bed0a5261bee883edd7d0c089448abd14c7",
+      },
+      {
+        details: "Tarball (x64)",
+        fileSuffix: "linux-x86_64.tar.gz",
+        sha256: "f7ab14e7460e5d11157230a99bb46d9da2c3b6ecd3c3438f32e4ca1e114fbe7f",
+      },
+    ],
   },
-  {
-    os: "linux",
-    platform: "Linux",
-    icon: "linux",
-    details: "Flatpak (x64)",
-    fileSuffix: "linux-x86_64.flatpak",
-    sha256: "93cbaedf012010fdfbbffee1e2784bed0a5261bee883edd7d0c089448abd14c7",
-  },
-  {
-    os: "linux",
-    platform: "Linux",
-    icon: "linux",
-    details: "Tarball (x64)",
-    fileSuffix: "linux-x86_64.tar.gz",
-    sha256: "f7ab14e7460e5d11157230a99bb46d9da2c3b6ecd3c3438f32e4ca1e114fbe7f",
-  },
-];
+};
+const platformDownloads = Object.entries(releaseDownloads);
 
 type PlatformNavigator = Pick<Navigator, "platform" | "userAgent" | "maxTouchPoints"> & {
   userAgentData?: { platform?: string };
@@ -63,11 +64,8 @@ function detectPlatform(browser: PlatformNavigator) {
 }
 
 export function DownloadsSection() {
-  const [fileSuffix, setFileSuffix] = useState(() => {
-    const os = detectPlatform(navigator);
-    return (releaseDownloads.find(option => option.os === os) ?? releaseDownloads[0]).fileSuffix;
-  });
-  const download = releaseDownloads.find(option => option.fileSuffix === fileSuffix) ?? releaseDownloads[0];
+  const [initialPlatform] = useState(() => detectPlatform(navigator) ?? "macos");
+  const [linuxFileSuffix, setLinuxFileSuffix] = useState(releaseDownloads.linux.packages[0].fileSuffix);
 
   return (
     <section id="downloads" className="flex min-w-0 flex-col" aria-labelledby="downloads-heading">
@@ -78,17 +76,36 @@ export function DownloadsSection() {
           </Card.Title>
         </Card.Header>
 
-        <DownloadCard
-          className="mt-6"
-          platform={download.platform}
-          details={download.details}
-          iconSrc={`${base}images/platforms/${download.icon}.svg`}
-          href={`${repository}/releases/download/${releaseTag}/SoundDesk-${releaseTag}-${download.fileSuffix}`}
-          sha256={download.sha256}
-          fileSuffix={download.fileSuffix}
-          packages={releaseDownloads}
-          onPackageChange={setFileSuffix}
-        />
+        <Card.Root variant="inset" className="mt-6">
+          <Tabs.Root defaultValue={initialPlatform}>
+            <Tabs.Bar className="border-b border-border px-3 py-2">
+              <Tabs.List aria-label="Download platform" activateOnFocus>
+                {platformDownloads.map(([os, { platform }]) => (
+                  <Tabs.Trigger key={os} value={os}>{platform}</Tabs.Trigger>
+                ))}
+              </Tabs.List>
+            </Tabs.Bar>
+
+            {platformDownloads.map(([os, { platform, icon, packages }]) => {
+              const picker = os === "linux" ? { packages, onChange: setLinuxFileSuffix } : undefined;
+              const download = picker
+                ? packages.find(option => option.fileSuffix === linuxFileSuffix) ?? packages[0]
+                : packages[0];
+
+              return (
+                <Tabs.Content key={os} value={os}>
+                  <DownloadCardContent
+                    {...download}
+                    platform={platform}
+                    iconSrc={`${base}images/platforms/${icon}.svg`}
+                    href={`${repository}/releases/download/${releaseTag}/SoundDesk-${releaseTag}-${download.fileSuffix}`}
+                    picker={picker}
+                  />
+                </Tabs.Content>
+              );
+            })}
+          </Tabs.Root>
+        </Card.Root>
 
         <a className="mt-5 inline-block text-sm text-center text-primary underline underline-offset-4" href={releaseUrl}>
           Release notes
