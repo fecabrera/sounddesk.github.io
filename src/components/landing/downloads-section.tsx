@@ -4,27 +4,36 @@ import { Card } from "@/components/ui/card";
 import { Tabs } from "@/components/ui/tabs";
 import { base, repository } from "@/lib/site";
 
-const releaseTag = "v0.1.5";
+const releaseTag = "v0.2.0";
 const releaseUrl = `${repository}/releases/tag/${releaseTag}`;
+const releaseDownloadUrl = `${repository}/releases/download/${releaseTag}`;
 const releaseDownloads = {
   macos: {
     platform: "macOS",
     icon: "apple",
-    packages: [{
-      details: "DMG (Apple Silicon)",
-      fileSuffix: "macos-arm64.dmg",
-      sizeBytes: 197_969_294,
-      sha256: "76d71a99f67dc052c40d6401f34c37689af4021bdad083d7c75f149b6a89aa7b",
-    }],
+    packages: [
+      {
+        details: "Native Preview DMG (Apple Silicon)",
+        fileName: `SoundDesk-Native-${releaseTag}-macos-arm64.dmg`,
+        sizeBytes: 203_588_835,
+        sha256: "a28ac783ddf54954dbe40accba08ab786db7ff228cab7c257a33711e03b05a8e",
+      },
+      {
+        details: "DMG (Apple Silicon)",
+        fileName: `SoundDesk-${releaseTag}-macos-arm64.dmg`,
+        sizeBytes: 200_603_607,
+        sha256: "a99a24f3477c89a8c7475deeaa3f450eeabc6f0989188ea4c2d4a8ba616ad91d",
+      },
+    ],
   },
   windows: {
     platform: "Windows",
     icon: "windows",
     packages: [{
       details: "ZIP (x64)",
-      fileSuffix: "windows-x86_64.zip",
-      sizeBytes: 191_727_312,
-      sha256: "282303c7a0901cf81a4fea6c22867f7e26de1486195cf28b8f5dfaee191d13be",
+      fileName: `SoundDesk-${releaseTag}-windows-x86_64.zip`,
+      sizeBytes: 193_833_289,
+      sha256: "c54846c7d89c9552bd2a9a9290ec6079937c9b6af54918bf8204377633901116",
     }],
   },
   linux: {
@@ -33,21 +42,21 @@ const releaseDownloads = {
     packages: [
       {
         details: "AppImage (x64)",
-        fileSuffix: "linux-x86_64.AppImage",
-        sizeBytes: 219_208_184,
-        sha256: "79e8c3536f0940d85d939c04f76df12a00844c3d423d2b9a6a5d05c748ea03ba",
+        fileName: `SoundDesk-${releaseTag}-linux-x86_64.AppImage`,
+        sizeBytes: 238_881_272,
+        sha256: "83790e526ff30d5a400bba2d5a2cc4dfe46423c393488bd846ae154b2f1afe96",
       },
       {
         details: "Flatpak (x64)",
-        fileSuffix: "linux-x86_64.flatpak",
-        sizeBytes: 172_917_424,
-        sha256: "93cbaedf012010fdfbbffee1e2784bed0a5261bee883edd7d0c089448abd14c7",
+        fileName: `SoundDesk-${releaseTag}-linux-x86_64.flatpak`,
+        sizeBytes: 174_869_808,
+        sha256: "4c1119b0298d7abf5cef81584499e447980834b9589564f3b86a9287ec4c37a9",
       },
       {
         details: "Tarball (x64)",
-        fileSuffix: "linux-x86_64.tar.gz",
-        sizeBytes: 217_039_046,
-        sha256: "f7ab14e7460e5d11157230a99bb46d9da2c3b6ecd3c3438f32e4ca1e114fbe7f",
+        fileName: `SoundDesk-${releaseTag}-linux-x86_64.tar.gz`,
+        sizeBytes: 236_930_522,
+        sha256: "b94d38c9e21a0241b827629ff6aa001893de57d198633636894264d4c3ca4b0e",
       },
     ],
   },
@@ -70,7 +79,7 @@ function detectPlatform(browser: PlatformNavigator) {
 
 export function DownloadsSection() {
   const [initialPlatform] = useState(() => detectPlatform(navigator) ?? "macos");
-  const [linuxFileSuffix, setLinuxFileSuffix] = useState(releaseDownloads.linux.packages[0].fileSuffix);
+  const [selectedFiles, setSelectedFiles] = useState<Partial<Record<string, string>>>({});
 
   return (
     <section id="downloads" className="flex min-w-0 flex-col" aria-labelledby="downloads-heading">
@@ -92,10 +101,11 @@ export function DownloadsSection() {
             </Tabs.Bar>
 
             {platformDownloads.map(([os, { platform, icon, packages }]) => {
-              const picker = os === "linux" ? { packages, onChange: setLinuxFileSuffix } : undefined;
-              const download = picker
-                ? packages.find(option => option.fileSuffix === linuxFileSuffix) ?? packages[0]
-                : packages[0];
+              const download = packages.find(option => option.fileName === selectedFiles[os]) ?? packages[0];
+              const picker = packages.length > 1 ? {
+                packages,
+                onChange: (fileName: string) => setSelectedFiles(files => ({ ...files, [os]: fileName })),
+              } : undefined;
 
               return (
                 <Tabs.Content key={os} value={os}>
@@ -103,7 +113,7 @@ export function DownloadsSection() {
                     {...download}
                     platform={platform}
                     iconSrc={`${base}images/platforms/${icon}.svg`}
-                    href={`${repository}/releases/download/${releaseTag}/SoundDesk-${releaseTag}-${download.fileSuffix}`}
+                    href={`${releaseDownloadUrl}/${download.fileName}`}
                     picker={picker}
                   />
                 </Tabs.Content>

@@ -15,7 +15,7 @@ const fileSizeFormatter = new Intl.NumberFormat(undefined, {
 });
 
 type DownloadPackage = {
-  fileSuffix: string;
+  fileName: string;
   details: string;
 };
 
@@ -27,7 +27,7 @@ type DownloadCardContentProps = DownloadPackage & {
   sha256: string;
   picker?: {
     packages: readonly DownloadPackage[];
-    onChange: (fileSuffix: string) => void;
+    onChange: (fileName: string) => void;
   };
 };
 
@@ -97,7 +97,7 @@ function DownloadChecksum({ packageName, sha256 }: { packageName: string; sha256
 }
 
 export function DownloadCardContent({
-  fileSuffix, platform, details, sizeBytes, iconSrc, href, sha256, picker,
+  fileName, platform, details, sizeBytes, iconSrc, href, sha256, picker,
 }: DownloadCardContentProps) {
   const packageName = `${platform} (${details})`;
   const downloadButton = (
@@ -132,9 +132,9 @@ export function DownloadCardContent({
               </DropdownMenu.Trigger>
 
               <DropdownMenu.Content align="end" sideOffset={8}>
-                <DropdownMenu.RadioGroup value={fileSuffix} onValueChange={picker.onChange}>
+                <DropdownMenu.RadioGroup value={fileName} onValueChange={picker.onChange}>
                   {picker.packages.map(option => (
-                    <DropdownMenu.RadioItem key={option.fileSuffix} value={option.fileSuffix} closeOnClick>
+                    <DropdownMenu.RadioItem key={option.fileName} value={option.fileName} closeOnClick>
                       <span className="grow">{option.details}</span>
                     </DropdownMenu.RadioItem>
                   ))}
@@ -145,7 +145,7 @@ export function DownloadCardContent({
         ) : downloadButton}
       </div>
 
-      <DownloadChecksum key={fileSuffix} packageName={packageName} sha256={sha256} />
+      <DownloadChecksum key={fileName} packageName={packageName} sha256={sha256} />
     </>
   );
 }
