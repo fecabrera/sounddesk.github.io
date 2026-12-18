@@ -15,6 +15,7 @@ const features = [
     id: "feature-design",
     title: "Design your sound",
     description: "Build layered instruments with oscillators, samples or grains. Shape them with envelopes, LFOs and macros.",
+    catalog: { id: "components-catalog", label: "Browse the Components Catalog" },
     icon: Piano,
   },
   {
@@ -22,6 +23,7 @@ const features = [
     title: "Effects",
     description: "Shape your sound with built-in effects like reverb and compression, or bring the VST3 and CLAP plugins you already own*.",
     note: "* VST3 and CLAP plugin support still needs more testing. Compatibility may vary by plugin.",
+    catalog: { id: "effects-catalog", label: "Browse the Effects Catalog" },
     icon: AudioWaveform,
   },
   {
@@ -64,13 +66,18 @@ export function FeaturesSection({ featureHeaderRef, activeFeatureId, isFeatureHe
         </div>
 
         <div className="feature-panel divide-y divide-border">
-          {features.map(({ id, title, description, note, icon: Icon }) => (
+          {features.map(({ id, title, description, note, catalog, icon: Icon }) => (
             <section key={id} id={id} aria-labelledby={`${id}-heading`}>
               <IconBadge icon={Icon} size="large" />
               <div className="min-w-0">
                 <h3 id={`${id}-heading`} className="text-[1.32rem] font-bold tracking-tight text-foreground">{title}</h3>
                 <p className="mt-1">{description}</p>
                 {note && <p className="mt-1 text-xs opacity-70">{note}</p>}
+                {catalog && (
+                  <a className="mt-2 inline-block text-sm font-medium text-primary underline underline-offset-4" href={`#${catalog.id}`}>
+                    {catalog.label}
+                  </a>
+                )}
               </div>
             </section>
           ))}

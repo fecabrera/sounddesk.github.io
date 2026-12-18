@@ -22,7 +22,7 @@ export function SiteHeader({ siteHeaderRef, activeSiteSectionId }: SiteHeaderPro
     <header ref={siteHeaderRef} className="site-header">
       <div className="shell flex items-center justify-between gap-4">
         <Wordmark />
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 sm:flex lg:gap-3">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex lg:gap-3">
           {siteSections.map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={activeSiteSectionId === id ? "location" : undefined}>
               {label}
