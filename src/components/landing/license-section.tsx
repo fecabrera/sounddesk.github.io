@@ -1,14 +1,10 @@
 import { ButtonLink } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { repository } from "@/lib/site";
 
 export function LicenseSection() {
   return (
     <section id="license" className="flex min-w-0 flex-col" aria-labelledby="license-heading">
-      <Card.Root className="flex-1">
-        <Card.Header>
-          <Card.Title id="license-heading">License</Card.Title>
-        </Card.Header>
+      <h2 id="license-heading">License</h2>
 
         <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
           The SoundDesk desktop app, internal command-line tool and plugin products use the GNU General Public License, version 3 or later (GPL-3.0-or-later).
@@ -22,7 +18,6 @@ export function LicenseSection() {
           <ButtonLink variant="outline" href={`${repository}/blob/main/LICENSE`}>Read the GPL</ButtonLink>
           <ButtonLink variant="outline" href={`${repository}/blob/main/NOTICE`}>Copyright and notices</ButtonLink>
         </div>
-      </Card.Root>
     </section>
   );
 }

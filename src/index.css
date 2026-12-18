@@ -79,28 +79,31 @@ body {
   isolation: isolate;
   overflow: hidden;
   border-bottom: 1px solid #272a21;
-  background: radial-gradient(ellipse at 86% 55%, #2b3518 0%, #171c12 37%, #101110 70%);
+  background: radial-gradient(ellipse at 50% 65%, #2b3518 0%, #171c12 42%, #101110 77%);
 }
 
 .hero::before {
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 38%;
+  inset: 0;
   background-image:
     linear-gradient(to right, #d4fa6b16 1px, transparent 1px),
     linear-gradient(to bottom, #d4fa6b16 1px, transparent 1px);
   background-size: 30px 30px;
-  mask-image: linear-gradient(110deg, transparent 8%, #000 95%);
+  mask-image: radial-gradient(ellipse at 50% 66%, #000 15%, transparent 72%);
   content: "";
   pointer-events: none;
 }
 
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.79fr) minmax(0, 1.21fr);
-  align-items: center;
-  gap: 2.65rem;
-  padding-block: 5.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 3.5rem);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.hero-copy {
+  text-align: center;
 }
 
 .eyebrow {
@@ -116,11 +119,11 @@ h1, h2, h3 {
 }
 
 h1 {
-  margin-top: 1.2rem;
-  font-size: clamp(3.2rem, 5.4vw, 5.6rem);
+  font-size: clamp(2.85rem, 8vw, 5.6rem);
   font-weight: 700;
   line-height: 0.99;
   letter-spacing: -0.072em;
+  text-wrap: balance;
 }
 
 h1 span {
@@ -128,21 +131,11 @@ h1 span {
 }
 
 .hero-description {
-  @apply mt-6 max-w-[28rem] text-base leading-relaxed text-muted-foreground sm:text-lg;
+  @apply mx-auto mt-6 max-w-[40rem] text-base leading-relaxed text-muted-foreground sm:text-lg;
 }
 
-.app-preview,
 .feature-tabs {
   --preview-inset: 0.55rem;
-}
-
-.app-preview {
-  position: relative;
-  border: 1px solid #555d44;
-  border-radius: 1rem;
-  padding: var(--preview-inset);
-  background: #171a14;
-  box-shadow: 0 24px 65px #0009, 0 0 55px #cffa5214;
 }
 
 .feature-tab-header {
@@ -157,7 +150,7 @@ h1 span {
 }
 
 .screenshot-panel {
-  border: 1px solid #31362b;
+  overflow: hidden;
   border-radius: 0.65rem;
   background: #1d1f1e;
 }
@@ -233,30 +226,9 @@ h1 span {
   @apply inline-flex items-center gap-1.5;
 }
 
-@media (max-width: 900px) {
-  .hero-layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    padding-block: 3.75rem;
-  }
-
-  h1 {
-    font-size: clamp(3.35rem, 8.75vw, 5.25rem);
-  }
-
-  .hero::before {
-    inset-inline-start: 0;
-    mask-image: linear-gradient(150deg, transparent 10%, #000 100%);
-  }
-}
-
 @media (max-width: 480px) {
   .shell {
     width: calc(100% - 2rem);
-  }
-
-  .hero-layout {
-    padding-block: 3rem;
   }
 
   .features {
@@ -267,13 +239,8 @@ h1 span {
     padding-bottom: 3rem;
   }
 
-  .app-preview,
   .feature-tabs {
     --preview-inset: 0.35rem;
-  }
-
-  .app-preview {
-    border-radius: 0.75rem;
   }
 
   [data-slot="tabs-bar"] {

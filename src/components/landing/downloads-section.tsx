@@ -83,12 +83,12 @@ export function DownloadsSection() {
 
   return (
     <section id="downloads" className="flex min-w-0 flex-col" aria-labelledby="downloads-heading">
-      <Card.Root className="flex-1">
-        <Card.Header>
-          <Card.Title id="downloads-heading">
+      {/*<Card.Root className="flex-1">*/}
+      {/*  <Card.Header>*/}
+          <h2 id="downloads-heading">
             Downloads <span className="text-primary">{releaseTag}</span>
-          </Card.Title>
-        </Card.Header>
+          </h2>
+        {/*</Card.Header>*/}
 
         <Card.Root variant="inset" className="mt-6">
           <Tabs.Root defaultValue={initialPlatform}>
@@ -125,7 +125,7 @@ export function DownloadsSection() {
         <a className="mt-5 inline-block text-sm text-center text-primary underline underline-offset-4" href={releaseUrl}>
           Release notes
         </a>
-      </Card.Root>
+       {/*</Card.Root>*/}
     </section>
   );
 }
