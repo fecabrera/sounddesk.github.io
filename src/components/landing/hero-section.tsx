@@ -73,10 +73,12 @@ export function HeroSection() {
         <div className="hero-copy">
           <h1 id="hero-heading">Make music.<br /><span>Shape your sound.</span></h1>
 
-          <p className="hero-description">
-            SoundDesk is an open-source digital audio workstation for recording, arranging and mixing music.
-            Built in Rust for macOS, Windows and Linux.
-          </p>
+          <span className="hero-description flex flex-col gap-2">
+            <p>
+              SoundDesk is a powerful digital audio workstation for recording, arranging and mixing audio.
+            </p>
+            <p>Use it to produce your music and podcasts, or for quick edits. You decide.</p>
+          </span>
 
           <div className="mt-8 flex flex-wrap gap-2">
             <ButtonLink href="#downloads">
@@ -87,6 +89,10 @@ export function HeroSection() {
               <ChevronDown aria-hidden="true" /> See features
             </ButtonLink>
           </div>
+
+          <p className="text-muted-foreground pt-3">
+            <span className="text-xs"> Available for macOS, Windows and Linux.</span>
+          </p>
         </div>
 
         <AppPreview />

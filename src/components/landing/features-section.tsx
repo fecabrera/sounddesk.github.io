@@ -20,7 +20,7 @@ const features = [
   {
     id: "feature-effects",
     title: "Effects",
-    description: "Shape your sound with built-in effects like reverb and compression, or use VST3 and CLAP plugins*.",
+    description: "Shape your sound with built-in effects like reverb and compression, or bring the VST3 and CLAP plugins you already own*.",
     note: "* VST3 and CLAP plugin support still needs more testing. Compatibility may vary by plugin.",
     icon: AudioWaveform,
   },

@@ -8,6 +8,11 @@ import { InputGroup } from "@/components/ui/input-group";
 import { Tooltip } from "@/components/ui/tooltip";
 
 const checksumStyles = cva("flex flex-col gap-2 border-t border-border px-4 py-3 text-xs text-muted-foreground");
+const fileSizeFormatter = new Intl.NumberFormat(undefined, {
+  style: "unit",
+  unit: "megabyte",
+  maximumFractionDigits: 1,
+});
 
 type DownloadPackage = {
   fileSuffix: string;
@@ -16,6 +21,7 @@ type DownloadPackage = {
 
 type DownloadCardContentProps = DownloadPackage & {
   platform: string;
+  sizeBytes: number;
   iconSrc: string;
   href: string;
   sha256: string;
@@ -91,7 +97,7 @@ function DownloadChecksum({ packageName, sha256 }: { packageName: string; sha256
 }
 
 export function DownloadCardContent({
-  fileSuffix, platform, details, iconSrc, href, sha256, picker,
+  fileSuffix, platform, details, sizeBytes, iconSrc, href, sha256, picker,
 }: DownloadCardContentProps) {
   const packageName = `${platform} (${details})`;
   const downloadButton = (
@@ -107,8 +113,8 @@ export function DownloadCardContent({
           <img src={iconSrc} width="24" height="24" alt="" className="size-6 shrink-0 object-contain invert" />
 
           <span aria-live={picker ? "polite" : undefined}>
-            <span className="block font-semibold">{platform}</span>
-            <span className="text-sm text-muted-foreground">{details}</span>
+            <span className="block font-semibold">{details}</span>
+            <span className="text-sm text-muted-foreground">{fileSizeFormatter.format(sizeBytes / 1_000_000)}</span>
           </span>
         </div>
 

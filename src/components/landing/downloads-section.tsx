@@ -13,6 +13,7 @@ const releaseDownloads = {
     packages: [{
       details: "DMG (Apple Silicon)",
       fileSuffix: "macos-arm64.dmg",
+      sizeBytes: 197_969_294,
       sha256: "76d71a99f67dc052c40d6401f34c37689af4021bdad083d7c75f149b6a89aa7b",
     }],
   },
@@ -22,6 +23,7 @@ const releaseDownloads = {
     packages: [{
       details: "ZIP (x64)",
       fileSuffix: "windows-x86_64.zip",
+      sizeBytes: 191_727_312,
       sha256: "282303c7a0901cf81a4fea6c22867f7e26de1486195cf28b8f5dfaee191d13be",
     }],
   },
@@ -32,16 +34,19 @@ const releaseDownloads = {
       {
         details: "AppImage (x64)",
         fileSuffix: "linux-x86_64.AppImage",
+        sizeBytes: 219_208_184,
         sha256: "79e8c3536f0940d85d939c04f76df12a00844c3d423d2b9a6a5d05c748ea03ba",
       },
       {
         details: "Flatpak (x64)",
         fileSuffix: "linux-x86_64.flatpak",
+        sizeBytes: 172_917_424,
         sha256: "93cbaedf012010fdfbbffee1e2784bed0a5261bee883edd7d0c089448abd14c7",
       },
       {
         details: "Tarball (x64)",
         fileSuffix: "linux-x86_64.tar.gz",
+        sizeBytes: 217_039_046,
         sha256: "f7ab14e7460e5d11157230a99bb46d9da2c3b6ecd3c3438f32e4ca1e114fbe7f",
       },
     ],
