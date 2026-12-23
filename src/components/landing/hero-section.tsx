@@ -3,6 +3,7 @@ import { ChevronDown, Download } from "lucide-react";
 import { useMemo } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { Carousel } from "@/components/ui/carousel";
+import { getDownloadUrl, releaseDownloads, type DownloadPlatform } from "@/lib/downloads";
 import { base } from "@/lib/site";
 
 const appViews = [
@@ -63,7 +64,9 @@ function AppPreview() {
   );
 }
 
-export function HeroSection() {
+export function HeroSection({ platform }: { platform?: DownloadPlatform }) {
+  const download = platform ? releaseDownloads[platform] : undefined;
+
   return (
     <section className="hero" aria-labelledby="hero-heading">
       <div className="shell hero-layout">
@@ -76,17 +79,25 @@ export function HeroSection() {
           </div>
 
           <div className="mt-8 flex flex-wrap justify-center gap-2">
-            <ButtonLink href="#downloads">
-              <Download aria-hidden="true" /> Downloads
-            </ButtonLink>
+            {download ? (
+              <ButtonLink href={getDownloadUrl(download.packages[0].fileName)}>
+                <img src={`${base}images/platforms/${download.icon}.svg`} alt="" width={16} height={16} className="size-4 shrink-0 object-contain" />
+                Download for {download.platform}
+              </ButtonLink>
+            ) : (
+              <ButtonLink href="#downloads">
+                <Download aria-hidden="true" /> Downloads
+              </ButtonLink>
+            )}
 
             <ButtonLink variant="ghost" href="#features">
               <ChevronDown aria-hidden="true" /> See features
             </ButtonLink>
           </div>
 
-          <p className="text-muted-foreground pt-3">
-            <span className="text-xs"> Available for macOS, Windows and Linux.</span>
+          <p className="pt-3 text-xs text-muted-foreground">
+            Available for macOS, Windows and Linux ·{" "}
+            <a href="#downloads" className="whitespace-nowrap underline underline-offset-4 hover:text-foreground">All downloads</a>
           </p>
         </div>
 
