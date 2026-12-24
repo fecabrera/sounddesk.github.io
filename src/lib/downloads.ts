@@ -1,6 +1,6 @@
 import { repository } from "@/lib/site";
 
-export const releaseTag = "v0.2.1";
+export const releaseTag = "v0.2.2";
 export const releaseUrl = `${repository}/releases/tag/${releaseTag}`;
 export const releaseDownloads = {
   macos: {
@@ -10,14 +10,14 @@ export const releaseDownloads = {
       {
         details: "Native Preview DMG (Apple Silicon)",
         fileName: `SoundDesk-Native-${releaseTag}-macos-arm64.dmg`,
-        sizeBytes: 201_776_160,
-        sha256: "9357cec427dcc5e12a7516766a6d839ebcd582ca27e60d566b8cbba78c455595",
+        sizeBytes: 204_786_734,
+        sha256: "2a42d119e2b7b725ce90eba563396fc5a091274ad2304240d0de6474fe69f401",
       },
       {
         details: "DMG (Apple Silicon)",
         fileName: `SoundDesk-${releaseTag}-macos-arm64.dmg`,
-        sizeBytes: 199_493_090,
-        sha256: "53df4d6baadcd947e4b9f987d9d0593ee504d3da761cff9405bc36c6fe1f6300",
+        sizeBytes: 203_306_273,
+        sha256: "d9f09cadfb6cafd4e366a2b70c4e8c643662f8710f58101ffed9a184f94403b3",
       },
     ],
   },
@@ -27,8 +27,8 @@ export const releaseDownloads = {
     packages: [{
       details: "ZIP (x64)",
       fileName: `SoundDesk-${releaseTag}-windows-x86_64.zip`,
-      sizeBytes: 193_897_339,
-      sha256: "f70a6d152849876bfd8d45dbdbb3d47e0b7847934b233627b5377288b4e37917",
+      sizeBytes: 196_667_741,
+      sha256: "45e1bcb365e2c9036e3ae7abe01392c637055a1d1b9c63c8ef318b6fad6930d8",
     }],
   },
   linux: {
@@ -38,20 +38,20 @@ export const releaseDownloads = {
       {
         details: "AppImage (x64)",
         fileName: `SoundDesk-${releaseTag}-linux-x86_64.AppImage`,
-        sizeBytes: 238_885_368,
-        sha256: "b9527f119ca8490a5e601213bb6f270b7a53ef8a378291e18d69b3aadac668e3",
+        sizeBytes: 241_641_976,
+        sha256: "0bb0003d169b7557b4dbb2764f44023107a0f54ff1a5afb20b2464b9bc2a1e4d",
       },
       {
         details: "Flatpak (x64)",
         fileName: `SoundDesk-${releaseTag}-linux-x86_64.flatpak`,
-        sizeBytes: 174_921_440,
-        sha256: "a9df1917c170665fc62cbb80d3f3f4269c148a570e874bd8f132c61e1b6163fb",
+        sizeBytes: 177_733_624,
+        sha256: "4c9375190696d888e2e5195a6f8b8c9b1e1b6ab4ff7bd8399ce8af4500ba02a0",
       },
       {
         details: "Tarball (x64)",
         fileName: `SoundDesk-${releaseTag}-linux-x86_64.tar.gz`,
-        sizeBytes: 236_979_407,
-        sha256: "dc1d99e60c9d8275f449f050bc4337b620d0a2c7ea81730298dbbdc8ab7f415d",
+        sizeBytes: 239_744_638,
+        sha256: "21f2abd2df1d3632efd49bbebfc226c9b2d5f7072e68723c4ca1682c27182c40",
       },
     ],
   },
