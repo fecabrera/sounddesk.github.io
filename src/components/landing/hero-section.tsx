@@ -40,7 +40,9 @@ function AppPreview() {
   return (
     <Carousel.Root
       aria-label="SoundDesk screenshots"
-      opts={{ breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } } }}
+      opts={{
+        loop: true,
+      }}
       plugins={plugins}
     >
       <Carousel.Content className="screenshot-panel" aria-live="polite">
