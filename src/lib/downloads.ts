@@ -1,6 +1,6 @@
 import { repository } from "@/lib/site";
 
-export const releaseTag = "v0.2.3";
+export const releaseTag = "v0.2.4";
 export const releaseUrl = `${repository}/releases/tag/${releaseTag}`;
 export const releaseDownloads = {
   macos: {
@@ -10,14 +10,14 @@ export const releaseDownloads = {
       {
         details: "Native Preview DMG (Apple Silicon)",
         fileName: `SoundDesk-Native-${releaseTag}-macos-arm64.dmg`,
-        sizeBytes: 207_184_737,
-        sha256: "527e7af52050b3c8ba363173f49ce5dcf02e89c7dfbce533a67f26201fe912fe",
+        sizeBytes: 206_361_171,
+        sha256: "24013d11bdb24ee6bb47d0243b8afb70674f9cde89bfd7257d7ce47b8b132ba8",
       },
       {
         details: "DMG (Apple Silicon)",
         fileName: `SoundDesk-${releaseTag}-macos-arm64.dmg`,
-        sizeBytes: 203_228_660,
-        sha256: "7c88055efb9eebe70f9f1fa2b1608af4bedec95e578e2bc6db73e0d9dc3a27b9",
+        sizeBytes: 201_581_215,
+        sha256: "3b2ff8ce3bd4742271c610e0b01b60b51a64531307d7c6c0e8c0e54ea7518043",
       },
     ],
   },
@@ -25,33 +25,57 @@ export const releaseDownloads = {
     platform: "Windows",
     icon: "windows",
     packages: [{
-      details: "ZIP (x64)",
+      details: "ZIP",
       fileName: `SoundDesk-${releaseTag}-windows-x86_64.zip`,
-      sizeBytes: 196_897_776,
-      sha256: "6ec01a44d7c684908406a4060fc1cdcf37ceee6cca770a18211b9e0d8a2fea7c",
+      sizeBytes: 197_000_288,
+      sha256: "6ff5939a37567b815eaa40459d47c61fce2efef2f2e7df58fa9b4ceb42501fbd",
     }],
   },
-  linux: {
-    platform: "Linux",
+  linuxX64: {
+    platform: "Linux (x86_64)",
     icon: "linux",
     packages: [
       {
-        details: "AppImage (x64)",
+        details: "AppImage",
         fileName: `SoundDesk-${releaseTag}-linux-x86_64.AppImage`,
-        sizeBytes: 241_863_160,
-        sha256: "bba50c8a904e6526c38f2a9ba09b3369fd82d94c0c8172479374c18ba5ec524b",
+        sizeBytes: 241_957_368,
+        sha256: "abe109005545ba10864c5425e6ec71e448dc97c1fe230fb3a4a57ae9b55cd1b5",
       },
       {
-        details: "Flatpak (x64)",
+        details: "Flatpak",
         fileName: `SoundDesk-${releaseTag}-linux-x86_64.flatpak`,
-        sizeBytes: 177_921_184,
-        sha256: "535ff10a3f9619617935f5beab196b6cdb705379ba224dad171b76e6c31227bc",
+        sizeBytes: 178_000_232,
+        sha256: "1dee93134b7513d0d25ece3e988a03763bd2ace1a8bf7351b9c172e9f366b0c4",
       },
       {
-        details: "Tarball (x64)",
+        details: "Tarball",
         fileName: `SoundDesk-${releaseTag}-linux-x86_64.tar.gz`,
-        sizeBytes: 239_954_421,
-        sha256: "8d4fe56e6b41de2f464ca6459fed460b472b026cf2d7b2367c05cefd9dee3c99",
+        sizeBytes: 240_066_943,
+        sha256: "28f34fcd9a34df608f18a735f180154b407651e81e719791fcfca111620fe337",
+      },
+    ],
+  },
+  linuxArm64: {
+    platform: "Linux (ARM64)",
+    icon: "linux",
+    packages: [
+      {
+        details: "AppImage",
+        fileName: `SoundDesk-${releaseTag}-linux-arm64.AppImage`,
+        sizeBytes: 240_560_648,
+        sha256: "d5e24eb663efe76dd15ee67707003555822e77630beaff9329834d5cfb4efcb5",
+      },
+      {
+        details: "Flatpak",
+        fileName: `SoundDesk-${releaseTag}-linux-arm64.flatpak`,
+        sizeBytes: 177_023_368,
+        sha256: "c9b62456b244d46b243bd008e6841c84a9a7a7ed7bef3aa7d3f33b1c3ec0ba8c",
+      },
+      {
+        details: "Tarball",
+        fileName: `SoundDesk-${releaseTag}-linux-arm64.tar.gz`,
+        sizeBytes: 238_335_366,
+        sha256: "3badb7f9510b8b79bb872509fa41543d682aed2e3ac4a0030c8621ced1e2ec13",
       },
     ],
   },
@@ -72,6 +96,6 @@ export function detectPlatform(browser: PlatformNavigator): DownloadPlatform | u
   if (browser.platform === "MacIntel" && browser.maxTouchPoints > 1) return undefined;
   if (/Windows|Win32|Win64/i.test(platform)) return "windows";
   if (/Macintosh|MacIntel|MacPPC|macOS|Mac OS/i.test(platform)) return "macos";
-  if (/Linux/i.test(platform)) return "linux";
+  if (/Linux/i.test(platform)) return /\b(?:aarch64|arm64)\b/i.test(platform) ? "linuxArm64" : "linuxX64";
   return undefined;
 }
